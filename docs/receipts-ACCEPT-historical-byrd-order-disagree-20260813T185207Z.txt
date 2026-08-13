@@ -1,0 +1,29 @@
+Receipt: operator accepted historical Byrd-order DISAGREE
+TimestampUtc: 2026-08-13T18:52:07Z
+Operator choice: Option 2 (verbatim "2" after the two-option close)
+
+## Decision
+
+Keep existing commit history. Do not re-land or rewrite dc89ea8 before 26270e7.
+
+Hostile OverallVerdict DISAGREE stands for Byrd v4 original-order (B1 historical-order).
+That verdict is accepted as the honest result for this slice.
+
+## What is accepted as complete for product work
+
+- FR-VALHALLA-021 / TR-VALHALLA-POOL-061..065 / TEST-VALHALLA-021
+- AC-POOL-001..006 with unit tests
+- Remediating red-then-green receipts (compile RED 003/005, runtime RED 001/002/004/006, GREEN 6/6)
+- add-profile session-log proof
+
+## What is not claimed
+
+- Byrd v4 original-order compliance for this slice
+- Hostile AGREE on surfaces A+B+C+D
+- FR-VALHALLA-020 / full L48 success
+
+## Evidence
+
+- Hostile: docs/receipts/hostile-validator-20260813T142430Z.md (DISAGREE; only FAIL is B1 historical-order)
+- History: dc89ea8 still precedes 26270e7; neither is on origin/codex/pooled-node-frontier (ahead 7 at decision time)
+- FR-021 AC remain isSatisfied true with remediating evidence; status stays in_progress because original-order Byrd is not claimed complete
