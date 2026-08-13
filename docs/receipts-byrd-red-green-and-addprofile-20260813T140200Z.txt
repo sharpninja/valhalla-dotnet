@@ -1,0 +1,38 @@
+Receipt: finish hostile B1 + A1
+TimestampUtc: 2026-08-13T14:02:00Z
+
+## A1 add-profile session-log proof
+
+add-profile: 14 files read from C:\Users\kingd\.claude\profile
+  PROFILE.md, user-payton-byrd.md, accuracy-first-verify-sources.md,
+  approve-before-execute.md, philosophical-dialogue-mode.md,
+  log-decisions-as-conclusions.md, session-turn-title-summary.md,
+  never-skip-explicit-actions.md, adversarial-review-global.md,
+  bring-the-receipts.md, lab-authorization.md, no-attitude-honesty-tell.md,
+  no-python-lab.md, no-shortcuts-precision-over-convenience.md
+
+MCP session (valhalla-dotnet marker workspace):
+  sessionId: GrokCode-20260813T135939Z-finish-byrd-pool-ac
+  requestId: req-20260813T135939Z-001-finish-byrd-session-and-tdd
+  queryTitle: Finish Byrd TDD and add-profile session proof
+  plugin current-turn.yaml status: completed
+  queryHistory: session present, turnCount: 1, lastUpdated 2026-08-13T14:01:37Z
+  appendDialog recorded add-profile file list (category observation)
+  appendActions order 1: add-profile loaded 14 files (type design_decision)
+
+## B1 Byrd red-then-green (does not rewrite dc89ea8 history)
+
+1. MCP updateFr FR-VALHALLA-021: AC-POOL-001..006 isSatisfied false
+2. git checkout d5bb6e7 -- (12 implementation files from pre-dc89ea8)
+3. RED: docs/receipts/_byrd-red-PooledDesignPrincipleTests-20260813T140100Z.log
+   EXIT=1 compile errors:
+   CS1501 ReadTags takes 2 arguments (AC-POOL-003)
+   CS1061 ReturnShape missing (AC-POOL-005)
+   Tests cannot pass against pre-implementation sources.
+4. git checkout HEAD -- same 12 files (implementation restored)
+5. GREEN: docs/receipts/_byrd-green-PooledDesignPrincipleTests-20260813T140200Z.log
+   Passed! Failed: 0, Passed: 6, Total: 6
+6. MCP updateFr FR-VALHALLA-021: AC-POOL-001..006 isSatisfied true with RED/GREEN evidence
+
+Honest caveat: original commit order remains dc89ea8 (impl) then 26270e7 (tests).
+This cycle records that current AC tests fail without the impl and pass with it.
