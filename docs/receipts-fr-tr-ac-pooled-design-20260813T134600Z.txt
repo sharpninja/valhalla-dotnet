@@ -1,0 +1,57 @@
+Receipt: FR/TR/TEST + AC + unit coverage for pooled design principles
+TimestampUtc: 2026-08-13T13:46:00Z
+Workspace: F:\GitHub\valhalla-dotnet (MCP)
+Worktree code: F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier
+
+Profile: add-profile executed (14 files under ~/.claude/profile)
+
+## Requirements created (MCP workflow.requirements.createBatch)
+
+FR-VALHALLA-021 (in_progress, critical)
+  AC-POOL-001..006 all isSatisfied=true with evidence paths
+
+TR-VALHALLA-POOL-061 No extract-scoped PBF string intern (completed)
+TR-VALHALLA-POOL-062 Recycled tag dictionary rehydrate (completed)
+TR-VALHALLA-POOL-063 Retaining node-arena slab pools (completed)
+TR-VALHALLA-POOL-064 Pooled edge shape rehydrate with ReturnShape (completed)
+TR-VALHALLA-POOL-065 Way node-ref hot path avoids permanent ToArray (completed)
+
+TEST-VALHALLA-021 Pooled design principle unit coverage (completed)
+
+Mapping: FR-VALHALLA-021 -> TR-061..065 + TEST-021 (listMappings totalCount=6)
+
+## Unit tests (AC coverage)
+
+File: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+
+| AC | Test method |
+|----|-------------|
+| AC-POOL-001 | StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields |
+| AC-POOL-002 | StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern |
+| AC-POOL-003 | CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary |
+| AC-POOL-004 | PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs |
+| AC-POOL-005 | DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray |
+| AC-POOL-006 | StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray |
+
+Command:
+  dotnet test ... --filter FullyQualifiedName~PooledDesignPrincipleTests -c Release
+Result: Passed! Failed: 0, Passed: 6, Total: 6
+
+Related subset:
+  filter PooledDesignPrinciple|Pbf.StoredOsm|PooledNodeArenaHostile
+  Passed: 18, Failed: 0
+
+## MCP proof commands
+
+  Invoke-McpPlugin -Method workflow.requirements.createBatch -ParamsPath docs/receipts/_mcp-create-pool-reqs-params.yaml
+  success: true, total: 7
+
+  Invoke-McpPlugin -Method workflow.requirements.createMapping -ParamsPath docs/receipts/_mcp-map-pool-reqs.yaml
+  success: true
+
+  listMappings frId: FR-VALHALLA-021 -> totalCount: 6
+
+## Not claimed
+
+- Full L48 peak success (FR-VALHALLA-020)
+- V7 catalogs / V8 IntermediateBlobStore.Read / true id-only tags

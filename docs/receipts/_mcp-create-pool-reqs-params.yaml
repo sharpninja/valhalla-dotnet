@@ -1,0 +1,136 @@
+records:
+  - kind: fr
+    id: FR-VALHALLA-021
+    title: Pooled generation path bounds managed heap via recycled value-type pools
+    description: The pooled road-generation path (PHASE-MJOLNIRFRONTIER-001) must keep live managed state chunk-scoped and recycled. No extract-scoped string intern tables, recycled tag dictionaries on rehydrate, retaining node-arena slab pools, no per-way ToArray node-ref copies on hot paths, and pooled edge-shape rehydrate with ReturnShape.
+    priority: critical
+    area: VALHALLA
+    status: in_progress
+    notes: Closes audit V1-V5 design-principle violations on codex/pooled-node-frontier. V7/V8 and true id-only tags remain open.
+    acceptanceCriteria:
+      - id: AC-POOL-001
+        text: "StoredOsmPbfEntitySource has no extract-scoped string intern fields or InternString method. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+      - id: AC-POOL-002
+        text: "Way replay reuses OsmPbfTransientTagDictionary across entities and does not share interned string instances. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+      - id: AC-POOL-003
+        text: "CompactOsmSemanticStore.ReadTags(tagReference, destination) returns the same destination instance. TDD: PooledDesignPrincipleTests.CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+      - id: AC-POOL-004
+        text: "PooledNodeArena default pools are stage-owned RetainingArrayPool that recycle slabs. TDD: PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+      - id: AC-POOL-005
+        text: "DurableFrontierEdgeSink.ReadShape + ReturnShape reuses exact-length array. TDD: PooledDesignPrincipleTests.DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+      - id: AC-POOL-006
+        text: "Non-span IOsmPbfVisitor way replay provides ArraySegment node refs. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+  - kind: tr
+    id: TR-VALHALLA-POOL-061
+    title: No extract-scoped PBF string intern table
+    description: StoredOsmPbfEntitySource intermediate payloads store tags and roles as length-prefixed UTF-8 without extract-lifetime string intern tables.
+    priority: critical
+    area: VALHALLA
+    subarea: POOL
+    status: completed
+    acceptanceCriteria:
+      - id: AC-POOL-001
+        text: "No internedString fields or InternString method. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+      - id: AC-POOL-002
+        text: "Replay reuses tag dictionary without extract string-instance intern. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+  - kind: tr
+    id: TR-VALHALLA-POOL-062
+    title: Recycled tag dictionary rehydrate
+    description: CompactOsmMetadataStore and CompactOsmSemanticStore ReadTags fill OsmPbfTransientTagDictionary instead of allocating a new Dictionary per call.
+    priority: critical
+    area: VALHALLA
+    subarea: POOL
+    status: completed
+    acceptanceCriteria:
+      - id: AC-POOL-003
+        text: "ReadTags with destination returns same dictionary instance. TDD: PooledDesignPrincipleTests.CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+  - kind: tr
+    id: TR-VALHALLA-POOL-063
+    title: Retaining node-arena slab pools
+    description: PooledNodeArena default ArrayPool implementations retain and Return arrays via RetainingArrayPool.
+    priority: critical
+    area: VALHALLA
+    subarea: POOL
+    status: completed
+    acceptanceCriteria:
+      - id: AC-POOL-004
+        text: "Default pools are stage-owned RetainingArrayPool and recycle slabs. TDD: PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+  - kind: tr
+    id: TR-VALHALLA-POOL-064
+    title: Pooled edge shape rehydrate with ReturnShape
+    description: DurableFrontierEdgeSink.ReadShape returns exact-length arrays from a retaining pool; callers ReturnShape after use.
+    priority: high
+    area: VALHALLA
+    subarea: POOL
+    status: completed
+    acceptanceCriteria:
+      - id: AC-POOL-005
+        text: "ReadShape after ReturnShape reuses same array instance. TDD: PooledDesignPrincipleTests.DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+  - kind: tr
+    id: TR-VALHALLA-POOL-065
+    title: Way node-ref hot path avoids permanent ToArray ownership
+    description: StoredOsmPbfEntitySource non-span visitor path rents ArrayPool ulong storage and presents ArraySegment rather than ToArray permanent ownership.
+    priority: high
+    area: VALHALLA
+    subarea: POOL
+    status: completed
+    acceptanceCriteria:
+      - id: AC-POOL-006
+        text: "Non-span visitor receives ArraySegment node refs. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray"
+        isSatisfied: true
+        evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+  - kind: test
+    id: TEST-VALHALLA-021
+    title: Pooled design principle unit coverage
+    description: Unit tests in PooledDesignPrincipleTests cover AC-POOL-001 through AC-POOL-006.
+    priority: critical
+    area: VALHALLA
+    status: completed
+    notes: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs 6/6 Release pass
+    acceptanceCriteria:
+      - id: AC-POOL-001
+        text: Intern-field absence test passes
+        isSatisfied: true
+        evidence: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields
+      - id: AC-POOL-002
+        text: Tag dictionary reuse without string intern test passes
+        isSatisfied: true
+        evidence: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern
+      - id: AC-POOL-003
+        text: Semantic ReadTags destination reuse test passes
+        isSatisfied: true
+        evidence: PooledDesignPrincipleTests.CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary
+      - id: AC-POOL-004
+        text: Retaining arena pool test passes
+        isSatisfied: true
+        evidence: PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs
+      - id: AC-POOL-005
+        text: Shape ReturnShape reuse test passes
+        isSatisfied: true
+        evidence: PooledDesignPrincipleTests.DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray
+      - id: AC-POOL-006
+        text: Non-span way ArraySegment test passes
+        isSatisfied: true
+        evidence: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray

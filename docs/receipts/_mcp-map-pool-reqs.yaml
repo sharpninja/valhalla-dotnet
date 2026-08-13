@@ -1,0 +1,10 @@
+frId: FR-VALHALLA-021
+trIds:
+  - TR-VALHALLA-POOL-061
+  - TR-VALHALLA-POOL-062
+  - TR-VALHALLA-POOL-063
+  - TR-VALHALLA-POOL-064
+  - TR-VALHALLA-POOL-065
+testIds:
+  - TEST-VALHALLA-021
+notes: Pooled design principles FR linked to POOL TRs and PooledDesignPrincipleTests
