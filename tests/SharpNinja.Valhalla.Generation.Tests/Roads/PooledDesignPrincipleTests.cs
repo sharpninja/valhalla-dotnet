@@ -74,6 +74,7 @@ public sealed class PooledDesignPrincipleTests
     }
 
     // AC-POOL-003 / TEST-VALHALLA-022
+#if !BYRD_RED_RUNTIME
     [Fact]
     public async Task CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary()
     {
@@ -109,6 +110,7 @@ public sealed class PooledDesignPrincipleTests
             Directory.Delete(root, recursive: true);
         }
     }
+#endif
 
     // AC-POOL-004 / TEST-VALHALLA-023
     [Fact]
@@ -126,9 +128,11 @@ public sealed class PooledDesignPrincipleTests
         Assert.NotNull(itemPoolField);
         object? pool = itemPoolField!.GetValue(arena);
         Assert.NotNull(pool);
-        Assert.Contains(
+        string poolTypeName = pool!.GetType().Name;
+        Assert.DoesNotContain("NonRetaining", poolTypeName, StringComparison.Ordinal);
+        Assert.StartsWith(
             "RetainingArrayPool",
-            pool!.GetType().Name,
+            poolTypeName,
             StringComparison.Ordinal);
 
         NodeHandle first = arena.Rent(CompletedNode(1));
@@ -141,6 +145,7 @@ public sealed class PooledDesignPrincipleTests
     }
 
     // AC-POOL-005 / TEST-VALHALLA-024
+#if !BYRD_RED_RUNTIME
     [Fact]
     public async Task DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray()
     {
@@ -173,6 +178,7 @@ public sealed class PooledDesignPrincipleTests
             Directory.Delete(root, recursive: true);
         }
     }
+#endif
 
     // AC-POOL-006 / TEST-VALHALLA-025
     [Fact]

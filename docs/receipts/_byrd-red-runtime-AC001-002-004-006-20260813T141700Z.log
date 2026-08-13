@@ -1,0 +1,44 @@
+Test run for F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier\tests\SharpNinja.Valhalla.Generation.Tests\bin\Release\net10.0\SharpNinja.Valhalla.Generation.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.92]     SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs [FAIL]
+[xUnit.net 00:00:01.04]     SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray [FAIL]
+[xUnit.net 00:00:01.05]     SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields [FAIL]
+[xUnit.net 00:00:01.07]     SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern [FAIL]
+  Failed SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs [19 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Sub-string found
+         Γåô (pos 0)
+String: "NonRetainingArrayPool`1"
+Found:  "NonRetaining"
+  Stack Trace:
+     at SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs() in F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier\tests\SharpNinja.Valhalla.Generation.Tests\Roads\PooledDesignPrincipleTests.cs:line 132
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray [115 ms]
+  Error Message:
+   Assert.IsType() Failure: Value is not the exact type
+Expected: typeof(System.ArraySegment<ulong>)
+Actual:   typeof(ulong[])
+  Stack Trace:
+     at SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray() in F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier\tests\SharpNinja.Valhalla.Generation.Tests\Roads\PooledDesignPrincipleTests.cs:line 214
+--- End of stack trace from previous location ---
+  Failed SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields [5 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Filter matched in collection
+                                                                      Γåô (pos 6)
+Collection: [┬╖┬╖┬╖, Int64[,] fileCounts, Int32[] maximumPayloadLengths, System.Collections.Generic.Dictionary`2[System.String,System.Int32] internedStringIds, System.Collections.Generic.List`1[System.String] internedStrings, Int32 completedReplayPassCount, ┬╖┬╖┬╖]
+  Stack Trace:
+     at SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields() in F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier\tests\SharpNinja.Valhalla.Generation.Tests\Roads\PooledDesignPrincipleTests.cs:line 26
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern [17 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at SharpNinja.Valhalla.Generation.Tests.Roads.PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern() in F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier\tests\SharpNinja.Valhalla.Generation.Tests\Roads\PooledDesignPrincipleTests.cs:line 68
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     4, Passed:     0, Skipped:     0, Total:     4, Duration: 196 ms - SharpNinja.Valhalla.Generation.Tests.dll (net10.0)
+EXIT=1

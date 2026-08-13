@@ -1,0 +1,33 @@
+Receipt: precise Byrd red-then-green for all six AC
+TimestampUtc: 2026-08-13T14:18:00Z
+
+Session proof (A1, already PASS): GrokCode-20260813T135939Z-finish-byrd-pool-ac
+
+## RED compile (AC-POOL-003, AC-POOL-005)
+Log: docs/receipts/_byrd-red-PooledDesignPrincipleTests-20260813T140100Z.log
+Sources: git checkout d5bb6e7 (pre-dc89ea8 impl)
+Result: EXIT=1
+  CS1501 ReadTags no 2-arg overload (AC-POOL-003)
+  CS1061 ReturnShape missing (AC-POOL-005)
+
+## RED runtime (AC-POOL-001, 002, 004, 006)
+Log: docs/receipts/_byrd-red-runtime-AC001-002-004-006-20260813T141700Z.log
+Sources: d5bb6e7 impl + tests compiled with DefineConstants=BYRD_RED_RUNTIME
+  (AC-003/005 compiled out so remaining tests can run)
+Result: Failed: 4, Passed: 0, Total: 4, EXIT=1
+  AC-POOL-001: internedStringIds/internedStrings present
+  AC-POOL-002: interned string instances reused (Assert.False failed)
+  AC-POOL-004: pool type NonRetainingArrayPool (after assertion tightened to reject substring match)
+  AC-POOL-006: node refs are ulong[] not ArraySegment
+
+## GREEN
+Log: docs/receipts/_byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log
+Sources: HEAD implementation restored
+Result: Failed: 0, Passed: 6, Total: 6, EXIT=0
+
+## Honesty
+Original commit order still dc89ea8 (impl) then 26270e7 (tests). This receipt does not rewrite history.
+It records that each AC test fails without the impl (compile or runtime) and passes with the impl.
+
+AC-004 assertion was tightened: NonRetainingArrayPool contains the substring RetainingArrayPool,
+so the first runtime red wrongly passed 004. Fixed with StartsWith + DoesNotContain NonRetaining.
