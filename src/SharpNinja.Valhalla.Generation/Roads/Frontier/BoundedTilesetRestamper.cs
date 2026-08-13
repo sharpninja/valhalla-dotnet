@@ -1,3 +1,5 @@
+using System.Buffers;
+
 using Microsoft.Win32.SafeHandles;
 
 using SharpNinja.Valhalla.Baldr;
@@ -37,13 +39,13 @@ internal static class BoundedTilesetRestamper
                 "configured memory budget.");
         }
 
-        byte[] headerBytes =
-            GC.AllocateUninitializedArray<byte>(HeaderBufferBytes);
+        byte[] headerBytes = ArrayPool<byte>.Shared.Rent(HeaderBufferBytes);
+        ulong[] validatedTileHashes = ArrayPool<ulong>.Shared.Rent(catalog.TileCount);
+        try
+        {
         ulong accumulator = 0;
         ulong? datasetId = null;
         int firstPassCount = 0;
-        ulong[] validatedTileHashes =
-            GC.AllocateUninitializedArray<ulong>(catalog.TileCount);
 
         foreach (GraphId tileId in catalog.EnumerateAll())
         {
@@ -118,9 +120,10 @@ internal static class BoundedTilesetRestamper
                 FileAccess.ReadWrite,
                 FileShare.None,
                 FileOptions.RandomAccess | FileOptions.WriteThrough);
-            ReadExactly(handle, headerBytes);
+            Span<byte> headerSpan = headerBytes.AsSpan(0, HeaderBufferBytes);
+            ReadExactly(handle, headerSpan);
             GraphTileHeader header =
-                GraphTileHeader.FromBytes(headerBytes);
+                GraphTileHeader.FromBytes(headerSpan);
             ValidateHeaderIdentityAndLength(
                 handle,
                 tileId,
@@ -155,6 +158,12 @@ internal static class BoundedTilesetRestamper
         }
 
         return buildId;
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(headerBytes);
+            ArrayPool<ulong>.Shared.Return(validatedTileHashes);
+        }
     }
 
     private static string ResolveTilePath(
@@ -174,8 +183,9 @@ internal static class BoundedTilesetRestamper
             FileAccess.Read,
             FileShare.Read,
             FileOptions.RandomAccess);
-        ReadExactly(handle, headerBytes);
-        return GraphTileHeader.FromBytes(headerBytes);
+        Span<byte> headerSpan = headerBytes.AsSpan(0, HeaderBufferBytes);
+        ReadExactly(handle, headerSpan);
+        return GraphTileHeader.FromBytes(headerSpan);
     }
 
     private static void ValidateHeaderIdentityAndLength(

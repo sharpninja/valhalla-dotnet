@@ -168,6 +168,7 @@ internal sealed class SimpleRestrictionMaskIndex : IDisposable
         CancellationToken cancellationToken)
     {
         long canonicalOrdinal = 0;
+        var tagScratch = new OsmPbfTransientTagDictionary();
         for (long restrictionOrdinal = 0;
              restrictionOrdinal < semanticStore.RestrictionCount;
              restrictionOrdinal++)
@@ -177,7 +178,7 @@ internal sealed class SimpleRestrictionMaskIndex : IDisposable
                 semanticStore.ReadRestriction(restrictionOrdinal);
             if (restriction.ViaCount != 1 ||
                 !TryGetSimpleRestrictionType(
-                    semanticStore.ReadTags(restriction.TagReference),
+                    semanticStore.ReadTags(restriction.TagReference, tagScratch),
                     out RestrictionType type))
             {
                 continue;

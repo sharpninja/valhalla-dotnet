@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Runtime.ExceptionServices;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
@@ -572,13 +573,12 @@ internal static class PooledRoadRestrictionStage
         CancellationToken cancellationToken,
         bool requireDerivedBuildId = false)
     {
-        byte[] headerBytes =
-            GC.AllocateUninitializedArray<byte>(
-                GraphTileHeader.HeaderSize);
-        byte[] validationBuffer =
-            GC.AllocateUninitializedArray<byte>(
-                ValidationBufferBytes);
+        byte[] headerBytes = ArrayPool<byte>.Shared.Rent(GraphTileHeader.HeaderSize);
+        byte[] validationBuffer = ArrayPool<byte>.Shared.Rent(ValidationBufferBytes);
+        try
+        {
         Span<byte> digest = stackalloc byte[MD5.HashSizeInBytes];
+        Span<byte> headerSpan = headerBytes.AsSpan(0, GraphTileHeader.HeaderSize);
         ulong checksumAccumulator = 0;
         ulong? datasetId = null;
         ushort? storedBuildId = null;
@@ -606,10 +606,10 @@ internal static class PooledRoadRestrictionStage
                 FileAccess.Read,
                 FileShare.Read,
                 FileOptions.RandomAccess);
-            ReadExactly(handle, headerBytes);
+            ReadExactly(handle, headerSpan);
 
             GraphTileHeader header =
-                GraphTileHeader.FromBytes(headerBytes);
+                GraphTileHeader.FromBytes(headerSpan);
             if (header.Graphid().TileBase() != tileId.TileBase())
             {
                 throw new InvalidDataException(
@@ -632,7 +632,7 @@ internal static class PooledRoadRestrictionStage
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 int requested = (int)Math.Min(
-                    validationBuffer.Length,
+                    ValidationBufferBytes,
                     tileFile.Length - bodyOffset);
                 int read = RandomAccess.Read(
                     handle,
@@ -747,6 +747,12 @@ internal static class PooledRoadRestrictionStage
                     $"Restriction-stage tileset build ID {storedBuildId} " +
                     $"does not match derived build ID {computedBuildId}.");
             }
+        }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(headerBytes);
+            ArrayPool<byte>.Shared.Return(validationBuffer);
         }
     }
 
@@ -1129,25 +1135,31 @@ internal static class PooledRoadRestrictionStage
             FileOptions.SequentialScan);
         using IncrementalHash hash = IncrementalHash.CreateHash(
             HashAlgorithmName.SHA256);
-        byte[] buffer = GC.AllocateUninitializedArray<byte>(
-            SourceHashBufferBytes);
-        long processedBytes = 0;
-        while (true)
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(SourceHashBufferBytes);
+        try
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            int read = stream.Read(buffer);
-            if (read == 0)
+            long processedBytes = 0;
+            while (true)
             {
-                break;
+                cancellationToken.ThrowIfCancellationRequested();
+                int read = stream.Read(buffer, 0, SourceHashBufferBytes);
+                if (read == 0)
+                {
+                    break;
+                }
+
+                hash.AppendData(buffer.AsSpan(0, read));
+                processedBytes = checked(processedBytes + read);
+                progressObserver?.Invoke(path, processedBytes);
             }
 
-            hash.AppendData(buffer.AsSpan(0, read));
-            processedBytes = checked(processedBytes + read);
-            progressObserver?.Invoke(path, processedBytes);
+            cancellationToken.ThrowIfCancellationRequested();
+            return Convert.ToHexString(hash.GetHashAndReset());
         }
-
-        cancellationToken.ThrowIfCancellationRequested();
-        return Convert.ToHexString(hash.GetHashAndReset());
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
+        }
     }
 
     private static async Task CopyDirectoryAsync(
@@ -1158,9 +1170,10 @@ internal static class PooledRoadRestrictionStage
         CancellationToken cancellationToken)
     {
         int bufferLength = checked((int)copyBufferBytes);
-        byte[] buffer =
-            GC.AllocateUninitializedArray<byte>(bufferLength);
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(bufferLength);
         long remainingBytes = manifest.TotalBytes;
+        try
+        {
 
         foreach (SourceTileTreeManifestEntry entry in manifest.Files)
         {
@@ -1215,7 +1228,7 @@ internal static class PooledRoadRestrictionStage
             while (offset < entry.Length)
             {
                 int requested = checked((int)Math.Min(
-                    buffer.LongLength,
+                    bufferLength,
                     entry.Length - offset));
                 int read = await RandomAccess.ReadAsync(
                         source,
@@ -1266,6 +1279,11 @@ internal static class PooledRoadRestrictionStage
             throw new InvalidDataException(
                 "The restriction-stage source manifest byte budget did not " +
                 "reconcile after cloning.");
+        }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
         }
     }
 

@@ -244,6 +244,9 @@ internal sealed class DurableFrontierEdgeSink :
         return false;
     }
 
+    /// <summary>
+    /// Reads shape points into a recycled exact-length array. Call <see cref="ReturnShape"/> when done.
+    /// </summary>
     internal GenerationNodeRecord[] ReadShape(EdgeShapeReference shape)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -254,12 +257,75 @@ internal sealed class DurableFrontierEdgeSink :
             throw new InvalidDataException("The edge shape reference is invalid.");
         }
 
-        byte[] bytes = GC.AllocateUninitializedArray<byte>(shape.ByteLength);
-        shapes.ReadRange(shape.Offset, bytes);
-        var result = GC.AllocateUninitializedArray<GenerationNodeRecord>(
-            shape.PointCount);
-        MemoryMarshal.Cast<byte, GenerationNodeRecord>(bytes).CopyTo(result);
-        return result;
+        byte[] rentedBytes = ArrayPool<byte>.Shared.Rent(shape.ByteLength);
+        GenerationNodeRecord[] result = RentShapeArray(shape.PointCount);
+        try
+        {
+            shapes.ReadRange(shape.Offset, rentedBytes.AsSpan(0, shape.ByteLength));
+            MemoryMarshal
+                .Cast<byte, GenerationNodeRecord>(rentedBytes.AsSpan(0, shape.ByteLength))
+                .CopyTo(result);
+            return result;
+        }
+        catch
+        {
+            ReturnShape(result);
+            throw;
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(rentedBytes);
+        }
+    }
+
+    internal void ReturnShape(GenerationNodeRecord[] shape)
+    {
+        ArgumentNullException.ThrowIfNull(shape);
+        ReturnShapeArray(shape);
+    }
+
+    private static readonly object ShapePoolGate = new();
+    private static readonly Dictionary<int, Stack<GenerationNodeRecord[]>> ShapePools = new();
+
+    private static GenerationNodeRecord[] RentShapeArray(int pointCount)
+    {
+        if (pointCount == 0)
+        {
+            return Array.Empty<GenerationNodeRecord>();
+        }
+
+        lock (ShapePoolGate)
+        {
+            if (ShapePools.TryGetValue(pointCount, out Stack<GenerationNodeRecord[]>? stack) &&
+                stack.Count > 0)
+            {
+                return stack.Pop();
+            }
+        }
+
+        return GC.AllocateUninitializedArray<GenerationNodeRecord>(pointCount);
+    }
+
+    private static void ReturnShapeArray(GenerationNodeRecord[] shape)
+    {
+        if (shape.Length == 0)
+        {
+            return;
+        }
+
+        lock (ShapePoolGate)
+        {
+            if (!ShapePools.TryGetValue(shape.Length, out Stack<GenerationNodeRecord[]>? stack))
+            {
+                stack = new Stack<GenerationNodeRecord[]>();
+                ShapePools[shape.Length] = stack;
+            }
+
+            if (stack.Count < 8)
+            {
+                stack.Push(shape);
+            }
+        }
     }
 
     public void Dispose()

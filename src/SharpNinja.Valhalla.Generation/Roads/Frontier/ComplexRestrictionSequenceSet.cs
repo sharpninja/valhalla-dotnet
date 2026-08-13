@@ -334,8 +334,9 @@ internal sealed class ComplexRestrictionSequenceSet : IDisposable
             return [0UL];
         }
 
+        var tagScratch = new OsmPbfTransientTagDictionary();
         IReadOnlyDictionary<string, string> tags =
-            semanticStore.ReadTags(source.TagReference);
+            semanticStore.ReadTags(source.TagReference, tagScratch);
         string condition;
         bool explicitConditional = tags.TryGetValue(
             "restriction:conditional",

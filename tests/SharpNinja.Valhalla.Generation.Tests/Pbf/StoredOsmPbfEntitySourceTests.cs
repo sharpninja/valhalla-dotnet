@@ -60,7 +60,7 @@ public sealed class StoredOsmPbfEntitySourceTests
     }
 
     [Fact]
-    public async Task Replay_ReusesCallbackScopedDataAndInternedStrings()
+    public async Task Replay_ReusesCallbackScopedTagDictionaryWithoutExtractStringIntern()
     {
         var root = Path.Combine(
             Path.GetTempPath(),
@@ -94,7 +94,9 @@ public sealed class StoredOsmPbfEntitySourceTests
             Assert.Equal(2, visitor.WayCount);
             Assert.Equal(2, visitor.SpanWayCount);
             Assert.True(visitor.ReusedTransientTags);
-            Assert.True(visitor.ReusedInternedStrings);
+            // Inline UTF-8 payloads: content matches, but no extract-scoped string table.
+            Assert.True(visitor.TagsContentMatched);
+            Assert.False(visitor.ReusedInternedStrings);
         }
         finally
         {
@@ -156,6 +158,8 @@ public sealed class StoredOsmPbfEntitySourceTests
 
         public bool ReusedInternedStrings { get; private set; } = true;
 
+        public bool TagsContentMatched { get; private set; } = true;
+
         public void Header(
             double? minLat,
             double? minLon,
@@ -206,6 +210,9 @@ public sealed class StoredOsmPbfEntitySourceTests
             else
             {
                 ReusedTransientTags &= ReferenceEquals(firstTags, tags);
+                TagsContentMatched &=
+                    string.Equals(firstKey, tag.Key, StringComparison.Ordinal) &&
+                    string.Equals(firstValue, tag.Value, StringComparison.Ordinal);
                 ReusedInternedStrings &=
                     ReferenceEquals(firstKey, tag.Key) &&
                     ReferenceEquals(firstValue, tag.Value);

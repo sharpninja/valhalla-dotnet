@@ -189,6 +189,18 @@ internal sealed class CompactOsmSemanticStore : IDisposable
         return metadata.ReadTags(tagReference);
     }
 
+    /// <summary>
+    /// Fills <paramref name="destination"/> (cleared first) without allocating a new dictionary.
+    /// Callers must not retain the returned reference beyond the next ReadTags call on the same destination.
+    /// </summary>
+    internal IReadOnlyDictionary<string, string> ReadTags(
+        long tagReference,
+        OsmPbfTransientTagDictionary destination)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        return metadata.ReadTags(tagReference, destination);
+    }
+
     internal string ReadRole(long roleReference)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -884,7 +896,21 @@ internal sealed class CompactOsmSemanticStore : IDisposable
                 return;
             }
 
-            context.AddWay(fileOrdinal, id, nodeRefs.ToArray(), tags);
+            // Avoid ToArray: copy into a rented buffer for the AddWay span overload.
+            ulong[] rented = System.Buffers.ArrayPool<ulong>.Shared.Rent(nodeRefs.Count);
+            try
+            {
+                for (var i = 0; i < nodeRefs.Count; i++)
+                {
+                    rented[i] = nodeRefs[i];
+                }
+
+                context.AddWay(fileOrdinal, id, rented.AsSpan(0, nodeRefs.Count), tags);
+            }
+            finally
+            {
+                System.Buffers.ArrayPool<ulong>.Shared.Return(rented);
+            }
         }
 
         public void Way(
@@ -996,6 +1022,7 @@ internal sealed class CompactOsmMetadataStore : IDisposable
     private const byte StringKind = 2;
     private readonly IntermediateBlobStore store;
     private readonly int maximumPayloadBytes;
+    private readonly OsmPbfTransientTagDictionary defaultTagDestination = new();
     private bool disposed;
 
     internal CompactOsmMetadataStore(
@@ -1119,49 +1146,76 @@ internal sealed class CompactOsmMetadataStore : IDisposable
             span => WriteString(span, 1, value));
     }
 
-    internal IReadOnlyDictionary<string, string> ReadTags(long reference)
-    {
-        byte[] payload = ReadPayload(reference, TagDictionaryKind);
-        ReadOnlySpan<byte> span = payload;
-        int offset = 1;
-        int count = ReadInt32(span, ref offset);
-        if (count < 0 || count > payload.Length / 8)
-        {
-            throw new InvalidDataException("The compact OSM tag count is invalid.");
-        }
+    internal IReadOnlyDictionary<string, string> ReadTags(long reference) =>
+        ReadTags(reference, defaultTagDestination);
 
-        var tags = new Dictionary<string, string>(count, StringComparer.Ordinal);
-        for (var index = 0; index < count; index++)
+    internal IReadOnlyDictionary<string, string> ReadTags(
+        long reference,
+        OsmPbfTransientTagDictionary destination)
+    {
+        ArgumentNullException.ThrowIfNull(destination);
+        destination.Clear();
+        byte[]? rented = null;
+        try
         {
-            string key = ReadString(span, ref offset);
-            string value = ReadString(span, ref offset);
-            if (!tags.TryAdd(key, value))
+            ReadOnlySpan<byte> span = RentPayload(reference, TagDictionaryKind, out rented);
+            int offset = 1;
+            int count = ReadInt32(span, ref offset);
+            if (count < 0 || count > span.Length / 8)
             {
-                throw new InvalidDataException(
-                    $"The compact OSM metadata contains duplicate tag '{key}'.");
+                throw new InvalidDataException("The compact OSM tag count is invalid.");
+            }
+
+            destination.EnsureCapacity(count);
+            for (var index = 0; index < count; index++)
+            {
+                string key = ReadString(span, ref offset);
+                string value = ReadString(span, ref offset);
+                if (!destination.TryAdd(key, value))
+                {
+                    throw new InvalidDataException(
+                        $"The compact OSM metadata contains duplicate tag '{key}'.");
+                }
+            }
+
+            if (offset != span.Length)
+            {
+                throw new InvalidDataException("The compact OSM tag payload has trailing bytes.");
+            }
+
+            return destination;
+        }
+        finally
+        {
+            if (rented is not null)
+            {
+                ArrayPool<byte>.Shared.Return(rented);
             }
         }
-
-        if (offset != span.Length)
-        {
-            throw new InvalidDataException("The compact OSM tag payload has trailing bytes.");
-        }
-
-        return tags;
     }
 
     internal string ReadString(long reference)
     {
-        byte[] payload = ReadPayload(reference, StringKind);
-        ReadOnlySpan<byte> span = payload;
-        int offset = 1;
-        string value = ReadString(span, ref offset);
-        if (offset != span.Length)
+        byte[]? rented = null;
+        try
         {
-            throw new InvalidDataException("The compact OSM string payload has trailing bytes.");
-        }
+            ReadOnlySpan<byte> span = RentPayload(reference, StringKind, out rented);
+            int offset = 1;
+            string value = ReadString(span, ref offset);
+            if (offset != span.Length)
+            {
+                throw new InvalidDataException("The compact OSM string payload has trailing bytes.");
+            }
 
-        return value;
+            return value;
+        }
+        finally
+        {
+            if (rented is not null)
+            {
+                ArrayPool<byte>.Shared.Return(rented);
+            }
+        }
     }
 
     internal ValueTask<IntermediateBlobManifest> CompleteAsync(
@@ -1209,7 +1263,10 @@ internal sealed class CompactOsmMetadataStore : IDisposable
         }
     }
 
-    private byte[] ReadPayload(long reference, byte expectedKind)
+    private ReadOnlySpan<byte> RentPayload(
+        long reference,
+        byte expectedKind,
+        out byte[] rented)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
         if (reference < 0)
@@ -1226,15 +1283,17 @@ internal sealed class CompactOsmMetadataStore : IDisposable
                 $"The compact OSM metadata payload length {payloadLength} is invalid.");
         }
 
-        byte[] payload = GC.AllocateUninitializedArray<byte>(payloadLength);
-        store.ReadRange(reference + sizeof(int), payload);
-        if (payload[0] != expectedKind)
+        rented = ArrayPool<byte>.Shared.Rent(payloadLength);
+        store.ReadRange(reference + sizeof(int), rented.AsSpan(0, payloadLength));
+        if (rented[0] != expectedKind)
         {
+            ArrayPool<byte>.Shared.Return(rented);
+            rented = null!;
             throw new InvalidDataException(
-                $"Compact OSM metadata kind {payload[0]} does not match expected kind {expectedKind}.");
+                $"Compact OSM metadata kind does not match expected kind {expectedKind}.");
         }
 
-        return payload;
+        return rented.AsSpan(0, payloadLength);
     }
 
     private static int WriteString(Span<byte> destination, int offset, string value)

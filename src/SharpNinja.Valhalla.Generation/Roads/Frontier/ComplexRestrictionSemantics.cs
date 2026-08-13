@@ -64,8 +64,9 @@ internal static class ComplexRestrictionSemantics
     {
         ArgumentNullException.ThrowIfNull(semanticStore);
 
+        var tagScratch = new OsmPbfTransientTagDictionary();
         IReadOnlyDictionary<string, string> tags =
-            semanticStore.ReadTags(restriction.TagReference);
+            semanticStore.ReadTags(restriction.TagReference, tagScratch);
         bool viaWay = false;
         for (long viaOrdinal = restriction.ViaOffset;
              viaOrdinal < restriction.ViaOffset + restriction.ViaCount;

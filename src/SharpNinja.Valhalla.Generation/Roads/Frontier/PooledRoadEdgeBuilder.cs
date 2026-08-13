@@ -191,6 +191,12 @@ internal sealed class PooledRoadEdgeBuildResult : IDisposable
         return edges.ReadShape(reference);
     }
 
+    internal void ReturnShape(GenerationNodeRecord[] shape)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        edges.ReturnShape(shape);
+    }
+
     internal GenerationGraphNodeRecord ReadGraphNode(long ordinal)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -427,12 +433,13 @@ internal static class PooledRoadEdgeBuilder
         CancellationToken cancellationToken)
     {
         var aggregate = new PooledPathAggregate();
+        var tagScratch = new SharpNinja.Valhalla.Mjolnir.OsmPbfTransientTagDictionary();
         for (long wayOrdinal = 0; wayOrdinal < semanticStore.WayCount; wayOrdinal++)
         {
             cancellationToken.ThrowIfCancellationRequested();
             GenerationWayRecord way = semanticStore.ReadWay(wayOrdinal);
             PooledWayEdgeSemantics semantics = PooledWayEdgeSemantics.Project(
-                semanticStore.ReadTags(way.TagReference),
+                semanticStore.ReadTags(way.TagReference, tagScratch),
                 way.TagReference);
             using PooledPathWaySession session = frontier.BeginWay(
                 way.OsmWayId,

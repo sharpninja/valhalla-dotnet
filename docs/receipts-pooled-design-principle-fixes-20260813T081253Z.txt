@@ -1,0 +1,54 @@
+Receipt: pooled design-principle heap fixes
+TimestampUtc: 2026-08-13T08:12:53Z
+Branch: codex/pooled-node-frontier
+Worktree: F:\GitHub\valhalla-dotnet\.worktrees\pooled-node-frontier
+
+Claims addressed (audit V1-V6 critical/high paths):
+- V1 extract string intern REMOVED from StoredOsmPbfEntitySource.
+  Tags/roles written as length-prefixed UTF-8 in intermediate payloads.
+  No Dictionary/List intern table retained for extract lifetime.
+  Grep: internedString / NonRetainingArrayPool / stringIntern = 0 matches under src/.
+- V2 ReadTags no longer allocates a new Dictionary per call.
+  CompactOsmMetadataStore fills OsmPbfTransientTagDictionary (default or caller scratch).
+  Call sites: PooledRoadEdgeBuilder, BoundedRoadTileWriter, ComplexRestriction*, SimpleRestrictionMaskIndex.
+  Payload bytes rented via ArrayPool and returned.
+- V3 NonRetainingArrayPool replaced by RetainingArrayPool in PooledNodeArena
+  (Rent recycles exact-or-larger; Return stacks capped at 8 per size).
+- V4 Way node-ref ToArray hot paths use ArrayPool<ulong> (StoredOsmPbfEntitySource
+  non-span visitors; CompactOsmSemanticStore list path).
+- V5 Shape rehydrate: byte buffer ArrayPool; GenerationNodeRecord[] exact-size
+  retaining pool with ReadShape/ReturnShape; BoundedRoadTileWriter returns shapes
+  and rents PointLL via ArrayPool+ArraySegment.
+- V6 Restriction/restamp scratch buffers: ArrayPool rent/return for header,
+  validation, SHA256, copy, and tile-hash arrays (BoundedTilesetRestamper,
+  PooledRoadRestrictionStage).
+
+Remaining (not claimed fixed this batch):
+- V7 BoundedRestrictionTileCatalog Dictionary/List growth (tile-scale, medium).
+- V8 IntermediateBlobStore.Read still has allocating overload (Span/Rent paths preferred).
+- Hot-path still rehydrates tag strings for semantic projection (dictionary recycled;
+  true id-only tag path is a larger redesign).
+- L48 full-success peak probe still separately blocked by restriction-stage scratch budget.
+
+Verification:
+  Command: dotnet test tests/SharpNinja.Valhalla.Generation.Tests/SharpNinja.Valhalla.Generation.Tests.csproj -c Release --nologo
+  Result: Passed! Failed: 0, Passed: 380, Skipped: 0, Total: 380, Duration: 54 s
+  Exit code: 0
+
+  Command: dotnet build src/SharpNinja.Valhalla.Generation/SharpNinja.Valhalla.Generation.csproj -c Release
+  Result: Build succeeded. 0 Warning(s) 0 Error(s)
+
+Files modified:
+  src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/BoundedRoadTileWriter.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/BoundedTilesetRestamper.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/CompactOsmSemanticStore.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/ComplexRestrictionSemantics.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/ComplexRestrictionSequenceSet.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/DurableFrontierEdgeSink.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledRoadEdgeBuilder.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledRoadRestrictionStage.cs
+  src/SharpNinja.Valhalla.Generation/Roads/Frontier/SimpleRestrictionMaskIndex.cs
+  src/SharpNinja.Valhalla/Mjolnir/OsmPbfEntitySource.cs
+  tests/SharpNinja.Valhalla.Generation.Tests/Pbf/StoredOsmPbfEntitySourceTests.cs

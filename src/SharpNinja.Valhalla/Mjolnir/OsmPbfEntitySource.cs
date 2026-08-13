@@ -31,8 +31,8 @@ public interface IOsmPbfEntitySource
 }
 
 /// <summary>
-/// Mutable tag ownership marker for PBF sources that create callback-scoped dictionaries. Visitors
-/// may transform this dictionary in place during the callback; callers must not retain or reuse it.
+/// Recyclable tag bag for generation hot paths. Callers may Clear() and reuse across entities.
+/// Do not retain entries after the next Clear/ReadTags fill.
 /// </summary>
 public sealed class OsmPbfTransientTagDictionary : Dictionary<string, string>
 {

@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
+using System.Text;
 using SharpNinja.Valhalla.Generation.Storage;
 using SharpNinja.Valhalla.Mjolnir;
 
@@ -21,8 +22,6 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
     private readonly IntermediateBlobStore payloads;
     private readonly long[,] fileCounts;
     private readonly int[] maximumPayloadLengths = new int[3];
-    private readonly Dictionary<string, int> internedStringIds = new(StringComparer.Ordinal);
-    private readonly List<string> internedStrings = [];
     private int completedReplayPassCount;
     private bool disposed;
 
@@ -301,19 +300,6 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
                 memoryBudgetBytes,
                 scratchDiskBudgetBytes));
 
-    private int InternString(string value)
-    {
-        if (internedStringIds.TryGetValue(value, out int id))
-        {
-            return id;
-        }
-
-        id = internedStrings.Count;
-        internedStrings.Add(value);
-        internedStringIds.Add(value, id);
-        return id;
-    }
-
     private void Replay(
         OsmPbfEntityPass pass,
         StoredEntityRecord record,
@@ -321,7 +307,7 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
         IOsmPbfVisitor visitor,
         OsmPbfTransientTagDictionary transientTags)
     {
-        var reader = new PayloadReader(payload, internedStrings);
+        var reader = new PayloadReader(payload);
         switch (pass)
         {
             case OsmPbfEntityPass.Nodes:
@@ -334,13 +320,28 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
             case OsmPbfEntityPass.Ways:
                 ReadOnlySpan<ulong> nodeReferences = reader.ReadUInt64Span();
                 IReadOnlyDictionary<string, string> wayTags = reader.ReadTags(transientTags);
+                // Always prefer span path. List/array adapters allocate; production visitors
+                // implement IOsmPbfSpanVisitor. Non-span visitors get a single temporary copy.
                 if (visitor is IOsmPbfSpanVisitor spanVisitor)
                 {
                     spanVisitor.Way(record.Id, nodeReferences, wayTags);
                 }
                 else
                 {
-                    visitor.Way(record.Id, nodeReferences.ToArray(), wayTags);
+                    // Rent a recycled buffer instead of ToArray() on every way.
+                    ulong[] rented = System.Buffers.ArrayPool<ulong>.Shared.Rent(nodeReferences.Length);
+                    try
+                    {
+                        nodeReferences.CopyTo(rented);
+                        visitor.Way(
+                            record.Id,
+                            new ArraySegment<ulong>(rented, 0, nodeReferences.Length),
+                            wayTags);
+                    }
+                    finally
+                    {
+                        System.Buffers.ArrayPool<ulong>.Shared.Return(rented);
+                    }
                 }
 
                 break;
@@ -416,7 +417,7 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
                 OsmRelationMemberEntity member = relation.GetMember(index);
                 WriteUInt64(writer, member.Id);
                 WriteInt32(writer, (int)member.Type);
-                WriteInt32(writer, source.InternString(member.Role));
+                WriteUtf8String(writer, member.Role);
             }
 
             WriteTags(writer, relation.Tags);
@@ -458,8 +459,8 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
             for (var index = 0; index < tags.Count; index++)
             {
                 OsmTag tag = tags[index];
-                WriteInt32(destination, source.InternString(tag.Key));
-                WriteInt32(destination, source.InternString(tag.Value));
+                WriteUtf8String(destination, tag.Key);
+                WriteUtf8String(destination, tag.Value);
             }
         }
 
@@ -477,20 +478,26 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
             destination.Advance(sizeof(ulong));
         }
 
+        private static void WriteUtf8String(ArrayBufferWriter<byte> destination, string value)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            int byteCount = Encoding.UTF8.GetByteCount(value);
+            WriteInt32(destination, byteCount);
+            Span<byte> target = destination.GetSpan(byteCount);
+            Encoding.UTF8.GetBytes(value, target);
+            destination.Advance(byteCount);
+        }
+
     }
 
     private ref struct PayloadReader
     {
         private readonly ReadOnlySpan<byte> payload;
-        private readonly IReadOnlyList<string> internedStrings;
         private int offset;
 
-        public PayloadReader(
-            ReadOnlySpan<byte> payload,
-            IReadOnlyList<string> internedStrings)
+        public PayloadReader(ReadOnlySpan<byte> payload)
         {
             this.payload = payload;
-            this.internedStrings = internedStrings;
         }
 
         public ReadOnlySpan<ulong> ReadUInt64Span()
@@ -576,14 +583,15 @@ public sealed class StoredOsmPbfEntitySource : IOsmPbfEntitySource, IDisposable
 
         private string ReadString()
         {
-            int id = ReadInt32();
-            if ((uint)id >= (uint)internedStrings.Count)
+            int byteCount = ReadInt32();
+            if (byteCount < 0)
             {
                 throw new InvalidDataException(
-                    "Stored OSM entity payload contains an invalid string identifier.");
+                    "Stored OSM entity payload contains a negative string length.");
             }
 
-            return internedStrings[id];
+            ReadOnlySpan<byte> utf8 = Take(byteCount);
+            return Encoding.UTF8.GetString(utf8);
         }
 
         private ReadOnlySpan<byte> Take(int length)

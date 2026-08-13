@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 
@@ -261,6 +262,7 @@ internal static class BoundedRoadTileWriter
         CancellationToken cancellationToken)
     {
         var builder = new GraphTileBuilder(tileBase);
+        var tagScratch = new OsmPbfTransientTagDictionary();
         PointLL tileCorner =
             TileHierarchy.Levels()[(int)tileBase.Level()].Tiles.Base(
                 checked((int)tileBase.Tileid()));
@@ -317,99 +319,110 @@ internal static class BoundedRoadTileWriter
                 nodeAccess |= forwardAccess;
 
                 GenerationNodeRecord[] storedShape = graph.ReadShape(edge.Shape);
-                var shape = new PointLL[storedShape.Length];
-                for (int shapeIndex = 0; shapeIndex < storedShape.Length; shapeIndex++)
+                PointLL[] rentedShape = ArrayPool<PointLL>.Shared.Rent(storedShape.Length);
+                try
                 {
-                    shape[shapeIndex] = ToPoint(storedShape[shapeIndex]);
-                }
+                    int pointCount = storedShape.Length;
+                    for (int shapeIndex = 0; shapeIndex < pointCount; shapeIndex++)
+                    {
+                        rentedShape[shapeIndex] = ToPoint(storedShape[shapeIndex]);
+                    }
 
-                if (!forward)
+                    if (!forward)
+                    {
+                        Array.Reverse(rentedShape, 0, pointCount);
+                    }
+
+                    IReadOnlyList<PointLL> shape =
+                        new ArraySegment<PointLL>(rentedShape, 0, pointCount);
+                    IReadOnlyDictionary<string, string> tags =
+                        semanticStore.ReadTags(edge.AttributeReference, tagScratch);
+                    (IReadOnlyList<string> names, ushort types) = GetNames(tags);
+                    uint edgeInfoOffset = builder.AddEdgeInfo(
+                        checked((uint)builder.DirectedEdges.Count),
+                        edge.SourceNode,
+                        edge.TargetNode,
+                        checked((ulong)edge.WayId),
+                        GraphConstants.NoElevationData,
+                        0,
+                        0,
+                        shape,
+                        names,
+                        [],
+                        [],
+                        types,
+                        out _);
+
+                    DirectedEdge directedEdge = DirectedEdge.Create();
+                    GraphId endNodeId = forward ? edge.TargetNode : edge.SourceNode;
+                    if (!graph.TryGetCanonicalNode(
+                            endNodeId,
+                            out GenerationNodeRecord endNode))
+                    {
+                        throw new InvalidDataException(
+                            $"Directed edge {edge.EdgeRecordId} has no canonical end node.");
+                    }
+
+                    directedEdge.SetEndNode(endNodeId);
+                    directedEdge.SetForward(forward);
+                    directedEdge.SetLeavesTile(
+                        directedEdge.EndNode.TileBase() != tileBase);
+                    directedEdge.SetEdgeInfoOffset(edgeInfoOffset);
+                    directedEdge.SetSpeed(DefaultSpeedKph);
+                    directedEdge.SetLength(
+                        checked((uint)Math.Max(1, PointLlPolyline2.Length(shape) + 0.5)),
+                        shouldError: true);
+                    directedEdge.SetUse(GetUse(edge.Flags));
+                    directedEdge.SetClassification((RoadClass)edge.Importance);
+                    directedEdge.SetForwardAccess(forwardAccess);
+                    directedEdge.SetReverseAccess(reverseAccess);
+                    directedEdge.SetLocalEdgeIdx(checked((uint)localEdgeIndex));
+                    directedEdge.SetLink(
+                        (edge.Flags & EdgeSemanticFlags.Link) != 0);
+                    directedEdge.SetRoundabout(
+                        (edge.Flags & EdgeSemanticFlags.Roundabout) != 0);
+                    directedEdge.SetDestOnly(
+                        (edge.Flags & EdgeSemanticFlags.DestinationOnly) != 0);
+                    directedEdge.SetDestOnlyHgv(
+                        (edge.Flags & EdgeSemanticFlags.DestinationOnlyHgv) != 0);
+                    directedEdge.SetNotThru(
+                        (edge.Flags & EdgeSemanticFlags.NoThruTraffic) != 0);
+                    directedEdge.SetTrafficSignal(
+                        (endNode.Flags & NodeSemanticFlags.TrafficSignal) != 0);
+                    directedEdge.SetStopSign(
+                        (endNode.Flags & NodeSemanticFlags.StopSign) != 0);
+                    directedEdge.SetYieldSign(
+                        (endNode.Flags & NodeSemanticFlags.YieldSign) != 0);
+                    if (restrictionIndex is not null &&
+                        restrictionIndex.TryGetMask(
+                            identity.GraphId,
+                            edge.EdgeRecordId,
+                            forward,
+                            out uint restrictionMask))
+                    {
+                        directedEdge.SetRestrictions(restrictionMask);
+                    }
+
+                    if (complexRestrictionIndex is not null &&
+                        complexRestrictionIndex.TryGetMarker(
+                            identity.GraphId,
+                            edge.EdgeRecordId,
+                            forward,
+                            out ComplexRestrictionEdgeMarker complexMarker))
+                    {
+                        directedEdge.SetStartRestriction(complexMarker.StartModes);
+                        directedEdge.SetEndRestriction(complexMarker.EndModes);
+                        directedEdge.SetComplexRestriction(
+                            complexMarker.PartOfComplexRestriction);
+                    }
+
+                    builder.DirectedEdges.Add(directedEdge);
+                }
+                finally
                 {
-                    Array.Reverse(shape);
+                    graph.ReturnShape(storedShape);
+                    ArrayPool<PointLL>.Shared.Return(rentedShape);
                 }
-
-                IReadOnlyDictionary<string, string> tags =
-                    semanticStore.ReadTags(edge.AttributeReference);
-                (IReadOnlyList<string> names, ushort types) = GetNames(tags);
-                uint edgeInfoOffset = builder.AddEdgeInfo(
-                    checked((uint)builder.DirectedEdges.Count),
-                    edge.SourceNode,
-                    edge.TargetNode,
-                    checked((ulong)edge.WayId),
-                    GraphConstants.NoElevationData,
-                    0,
-                    0,
-                    shape,
-                    names,
-                    [],
-                    [],
-                    types,
-                    out _);
-
-                DirectedEdge directedEdge = DirectedEdge.Create();
-                GraphId endNodeId = forward ? edge.TargetNode : edge.SourceNode;
-                if (!graph.TryGetCanonicalNode(
-                        endNodeId,
-                        out GenerationNodeRecord endNode))
-                {
-                    throw new InvalidDataException(
-                        $"Directed edge {edge.EdgeRecordId} has no canonical end node.");
-                }
-
-                directedEdge.SetEndNode(endNodeId);
-                directedEdge.SetForward(forward);
-                directedEdge.SetLeavesTile(
-                    directedEdge.EndNode.TileBase() != tileBase);
-                directedEdge.SetEdgeInfoOffset(edgeInfoOffset);
-                directedEdge.SetSpeed(DefaultSpeedKph);
-                directedEdge.SetLength(
-                    checked((uint)Math.Max(1, PointLlPolyline2.Length(shape) + 0.5)),
-                    shouldError: true);
-                directedEdge.SetUse(GetUse(edge.Flags));
-                directedEdge.SetClassification((RoadClass)edge.Importance);
-                directedEdge.SetForwardAccess(forwardAccess);
-                directedEdge.SetReverseAccess(reverseAccess);
-                directedEdge.SetLocalEdgeIdx(checked((uint)localEdgeIndex));
-                directedEdge.SetLink(
-                    (edge.Flags & EdgeSemanticFlags.Link) != 0);
-                directedEdge.SetRoundabout(
-                    (edge.Flags & EdgeSemanticFlags.Roundabout) != 0);
-                directedEdge.SetDestOnly(
-                    (edge.Flags & EdgeSemanticFlags.DestinationOnly) != 0);
-                directedEdge.SetDestOnlyHgv(
-                    (edge.Flags & EdgeSemanticFlags.DestinationOnlyHgv) != 0);
-                directedEdge.SetNotThru(
-                    (edge.Flags & EdgeSemanticFlags.NoThruTraffic) != 0);
-                directedEdge.SetTrafficSignal(
-                    (endNode.Flags & NodeSemanticFlags.TrafficSignal) != 0);
-                directedEdge.SetStopSign(
-                    (endNode.Flags & NodeSemanticFlags.StopSign) != 0);
-                directedEdge.SetYieldSign(
-                    (endNode.Flags & NodeSemanticFlags.YieldSign) != 0);
-                if (restrictionIndex is not null &&
-                    restrictionIndex.TryGetMask(
-                        identity.GraphId,
-                        edge.EdgeRecordId,
-                        forward,
-                        out uint restrictionMask))
-                {
-                    directedEdge.SetRestrictions(restrictionMask);
-                }
-
-                if (complexRestrictionIndex is not null &&
-                    complexRestrictionIndex.TryGetMarker(
-                        identity.GraphId,
-                        edge.EdgeRecordId,
-                        forward,
-                        out ComplexRestrictionEdgeMarker complexMarker))
-                {
-                    directedEdge.SetStartRestriction(complexMarker.StartModes);
-                    directedEdge.SetEndRestriction(complexMarker.EndModes);
-                    directedEdge.SetComplexRestriction(
-                        complexMarker.PartOfComplexRestriction);
-                }
-
-                builder.DirectedEdges.Add(directedEdge);
             }
 
             NodeSemanticFlags flags = node.Flags;
@@ -490,6 +503,7 @@ internal static class BoundedRoadTileWriter
         CancellationToken cancellationToken)
     {
         long bytes = 0;
+        var tagScratch = new OsmPbfTransientTagDictionary();
         for (long identityOrdinal = startIdentityOrdinal;
              identityOrdinal < endIdentityOrdinal;
              identityOrdinal++)
@@ -522,7 +536,7 @@ internal static class BoundedRoadTileWriter
                     edge.Shape.ByteLength +
                     edge.Shape.ByteLength);
                 IReadOnlyDictionary<string, string> tags =
-                    semanticStore.ReadTags(edge.AttributeReference);
+                    semanticStore.ReadTags(edge.AttributeReference, tagScratch);
                 foreach ((string key, string value) in tags)
                 {
                     bytes = checked(bytes + (key.Length * 2L) + (value.Length * 2L));

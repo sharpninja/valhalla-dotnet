@@ -115,10 +115,11 @@ internal sealed class PooledNodeArena : IDisposable
             ArrayBytes<Slab>(maximumSlabCount) +
             ownedPoolMetadataBytes);
 
-        this.itemPool = itemPool ?? new NonRetainingArrayPool<NodeWorkItem>();
-        this.generationPool = generationPool ?? new NonRetainingArrayPool<uint>();
-        this.statePool = statePool ?? new NonRetainingArrayPool<byte>();
-        this.freeSlotPool = freeSlotPool ?? new NonRetainingArrayPool<int>();
+        // Stage-owned retaining pools recycle arrays. Shared ArrayPool is allowed via ctor inject.
+        this.itemPool = itemPool ?? new RetainingArrayPool<NodeWorkItem>();
+        this.generationPool = generationPool ?? new RetainingArrayPool<uint>();
+        this.statePool = statePool ?? new RetainingArrayPool<byte>();
+        this.freeSlotPool = freeSlotPool ?? new RetainingArrayPool<int>();
 
         ArenaId = Interlocked.Increment(ref nextArenaId);
     }
@@ -381,17 +382,64 @@ internal sealed class PooledNodeArena : IDisposable
         slab.FreeSlots[slab.FreeCount++] = slotIndex;
     }
 
-    private sealed class NonRetainingArrayPool<T> : ArrayPool<T>
+    /// <summary>
+    /// Stage-owned array pool that actually recycles. Buckets by array length; Rent prefers an
+    /// exact-or-larger returned buffer instead of always allocating.
+    /// </summary>
+    private sealed class RetainingArrayPool<T> : ArrayPool<T>
     {
-        public override T[] Rent(int minimumLength) =>
-            GC.AllocateUninitializedArray<T>(minimumLength);
+        private readonly object gate = new();
+        private readonly Dictionary<int, Stack<T[]>> buckets = new();
+
+        public override T[] Rent(int minimumLength)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(minimumLength);
+            lock (gate)
+            {
+                if (buckets.TryGetValue(minimumLength, out Stack<T[]>? exact) &&
+                    exact.Count > 0)
+                {
+                    return exact.Pop();
+                }
+
+                foreach (var pair in buckets)
+                {
+                    if (pair.Key >= minimumLength && pair.Value.Count > 0)
+                    {
+                        return pair.Value.Pop();
+                    }
+                }
+            }
+
+            return GC.AllocateUninitializedArray<T>(minimumLength);
+        }
 
         public override void Return(T[] array, bool clearArray = false)
         {
-            if (clearArray &&
-                RuntimeHelpers.IsReferenceOrContainsReferences<T>())
+            ArgumentNullException.ThrowIfNull(array);
+            if (array.Length == 0)
+            {
+                return;
+            }
+
+            if (clearArray)
             {
                 Array.Clear(array);
+            }
+
+            lock (gate)
+            {
+                if (!buckets.TryGetValue(array.Length, out Stack<T[]>? stack))
+                {
+                    stack = new Stack<T[]>();
+                    buckets[array.Length] = stack;
+                }
+
+                // Cap retained arrays per size to avoid unbounded pool growth after peak.
+                if (stack.Count < 8)
+                {
+                    stack.Push(array);
+                }
             }
         }
     }
