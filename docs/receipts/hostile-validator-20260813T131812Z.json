@@ -1,0 +1,128 @@
+{
+  "TimestampUtc": "2026-08-13T13:18:12Z",
+  "ValidatorIdentity": "GrokSubagentHostile",
+  "Worktree": "F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier",
+  "BranchObserved": "codex/pooled-node-frontier",
+  "HeadSha": "dc89ea844ebf8fc33e44b7d2a48264883b0ad1da",
+  "TargetCommit": "dc89ea844ebf8fc33e44b7d2a48264883b0ad1da",
+  "PriorAudit": "F:\\GitHub\\TruckMate\\docs\\AUDIT-pooled-design-principle-violations.md",
+  "ImplementerReceipt": "docs/receipts-pooled-design-principle-fixes-20260813T081253Z.txt",
+  "OverallVerdict": "AGREE",
+  "ExplicitFailList": [],
+  "Claims": [
+    {
+      "Id": 1,
+      "Claim": "Commit dc89ea844ebf8fc33e44b7d2a48264883b0ad1da on branch codex/pooled-node-frontier contains the pooled design-principle heap fixes.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "git rev-parse HEAD => dc89ea844ebf8fc33e44b7d2a48264883b0ad1da",
+        "git branch --show-current => codex/pooled-node-frontier",
+        "git merge-base --is-ancestor dc89ea... HEAD exit 0",
+        "git show --stat: 14 files, +506/-212 including V1-V6 paths and implementer receipt"
+      ]
+    },
+    {
+      "Id": 2,
+      "Claim": "V1: StoredOsmPbfEntitySource no longer keeps extract-scoped string intern tables; tags/roles use inline UTF-8.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "StoredOsmPbfEntitySource.cs has no internedStringIds/internedStrings fields",
+        "WriteTags/WriteUtf8String for keys, values, and roles",
+        "git show removes InternString and intern tables",
+        "rg InternString src/ => 0 matches"
+      ]
+    },
+    {
+      "Id": 3,
+      "Claim": "V2: ReadTags recycles OsmPbfTransientTagDictionary; payload reads use ArrayPool and return.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "CompactOsmMetadataStore.ReadTags clears destination and returns same instance (L1152-1186)",
+        "defaultTagDestination reused for parameterless path",
+        "RentPayload + ArrayPool.Shared.Return in finally",
+        "No new Dictionary in ReadTags path"
+      ],
+      "Caveat": "Managed string allocation per tag key/value still occurs; id-only hot path remains open and was not claimed fixed."
+    },
+    {
+      "Id": 4,
+      "Claim": "V3: PooledNodeArena uses RetainingArrayPool with capped Return stacks.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "Defaults new RetainingArrayPool at L119-122",
+        "Return stack cap 8 at L439-442",
+        "NonRetainingArrayPool absent from source"
+      ]
+    },
+    {
+      "Id": 5,
+      "Claim": "V4: Way node-ref ToArray hot paths replaced with ArrayPool<ulong>.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "StoredOsmPbfEntitySource.cs L331-343 ArrayPool rent/return",
+        "CompactOsmSemanticStore.cs L899-912 ArrayPool rent/return",
+        "No live node-ref ToArray in those files"
+      ]
+    },
+    {
+      "Id": 6,
+      "Claim": "V5: ReadShape pools shapes with ReturnShape; BoundedRoadTileWriter returns shapes.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "DurableFrontierEdgeSink ReadShape/ReturnShape + capped shape pool",
+        "BoundedRoadTileWriter L321 ReadShape and L423 ReturnShape in finally"
+      ]
+    },
+    {
+      "Id": 7,
+      "Claim": "V6: Restriction/restamp scratch buffers use ArrayPool not permanent GC.Allocate for those hot buffers.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "PooledRoadRestrictionStage ArrayPool rent/return for header, validation, SHA256, copy",
+        "BoundedTilesetRestamper ArrayPool rent/return for header and tile hashes",
+        "rg GC.Allocate on both files => 0 matches"
+      ]
+    },
+    {
+      "Id": 8,
+      "Claim": "Grep of src/ shows zero matches for internedString, NonRetainingArrayPool, stringIntern.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "rg -n internedString|NonRetainingArrayPool|stringIntern src/ => exit 1 / 0 matches each",
+        "cs-only Select-String => 0 each"
+      ],
+      "Caveat": "Stale Debug bin under src/**/bin/Debug still embeds old metadata strings; Release bin after validation rebuild does not."
+    },
+    {
+      "Id": 9,
+      "Claim": "Generation.Tests full suite: 380 passed, 0 failed, Release.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "Independent: dotnet test tests/SharpNinja.Valhalla.Generation.Tests/SharpNinja.Valhalla.Generation.Tests.csproj -c Release --nologo",
+        "Passed! Failed: 0, Passed: 380, Skipped: 0, Total: 380, Duration: 42 s",
+        "EXIT_CODE=0",
+        "Log: docs/receipts/_hostile-test-run-20260813T081655Z.log"
+      ]
+    },
+    {
+      "Id": 10,
+      "Claim": "Receipt file exists and matches claimed scope.",
+      "Verdict": "PASS",
+      "Evidence": [
+        "docs/receipts-pooled-design-principle-fixes-20260813T081253Z.txt exists",
+        "SHA256 40DF0DF6880875E3E2D2332FBAB6BA3514F191500D3838D25B20E2C5F4CD7849",
+        "Present in commit dc89ea8",
+        "Lists V1-V6 + remaining V7/V8 + same 13 code/test files as commit"
+      ]
+    }
+  ],
+  "IndependentTest": {
+    "Command": "dotnet test tests\\SharpNinja.Valhalla.Generation.Tests\\SharpNinja.Valhalla.Generation.Tests.csproj -c Release --nologo",
+    "ExitCode": 0,
+    "Summary": "Passed!  - Failed:     0, Passed:   380, Skipped:     0, Total:   380, Duration: 42 s",
+    "LogPath": "docs/receipts/_hostile-test-run-20260813T081655Z.log"
+  },
+  "NotValidated": [
+    "L48 full build success (not claimed)"
+  ]
+}
