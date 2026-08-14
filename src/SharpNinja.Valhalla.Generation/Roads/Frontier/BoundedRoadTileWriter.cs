@@ -15,6 +15,12 @@ internal sealed record BoundedRoadTileWriterOptions(
     int MaxDegreeOfParallelism)
 {
     internal string? TimeZoneDatabasePath { get; init; }
+
+    /// <summary>
+    /// Disk scratch available to sequential restriction-index builds. When unset,
+    /// indexes fall back to 4x their memory slice (small tests only).
+    /// </summary>
+    internal long ScratchDiskBudgetBytes { get; init; }
 }
 
 internal sealed record BoundedRoadTileWriteReceipt(
@@ -70,15 +76,15 @@ internal static class BoundedRoadTileWriter
                         "The tile writer memory budget cannot fit bounded restriction indexes.");
                 }
 
-                long indexMemoryBudgetBytes = Math.Max(
-                    4,
-                    options.MemoryBudgetBytes / 8);
+                long indexMemoryBudgetBytes =
+                    PooledFrontierResourcePartition.RestrictionIndexMemoryBudget(
+                        options.MemoryBudgetBytes);
                 tileMemoryBudgetBytes = checked(
                     options.MemoryBudgetBytes - (indexMemoryBudgetBytes * 2));
                 long indexScratchBudgetBytes =
-                    indexMemoryBudgetBytes > long.MaxValue / 4
-                        ? long.MaxValue
-                        : indexMemoryBudgetBytes * 4;
+                    PooledFrontierResourcePartition.RestrictionIndexScratchBudget(
+                        options.MemoryBudgetBytes,
+                        options.ScratchDiskBudgetBytes);
                 restrictionIndex = await SimpleRestrictionMaskIndex.BuildAsync(
                         semanticStore,
                         graph,

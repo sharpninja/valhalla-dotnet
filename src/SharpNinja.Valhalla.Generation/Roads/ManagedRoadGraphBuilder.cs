@@ -198,9 +198,13 @@ public sealed class ManagedRoadGraphBuilder
     {
         // Memory is partitioned evenly. Scratch is front-loaded for semantic
         // external-sort merge bounds (large extracts need 2*run + output on disk).
-        long stageMemoryBudget = request.MemoryBudgetBytes / 3;
-        long stageScratchBudget = request.ScratchDiskBudgetBytes / 2;
-        long graphStageScratchBudget = request.ScratchDiskBudgetBytes / 6;
+        long stageMemoryBudget = PooledFrontierResourcePartition.StageMemoryBudget(
+            request.MemoryBudgetBytes);
+        long stageScratchBudget = PooledFrontierResourcePartition.SemanticScratchBudget(
+            request.ScratchDiskBudgetBytes);
+        long graphStageScratchBudget =
+            PooledFrontierResourcePartition.GraphStageScratchBudget(
+                request.ScratchDiskBudgetBytes);
         long finalStageScratchBudget = request.ScratchDiskBudgetBytes -
             stageScratchBudget -
             graphStageScratchBudget;
@@ -321,6 +325,7 @@ public sealed class ManagedRoadGraphBuilder
                             selectedDop)
                         {
                             TimeZoneDatabasePath = request.TimeZoneDatabasePath,
+                            ScratchDiskBudgetBytes = graphStageScratchBudget,
                         },
                         cancellationToken)
                     .ConfigureAwait(false);
