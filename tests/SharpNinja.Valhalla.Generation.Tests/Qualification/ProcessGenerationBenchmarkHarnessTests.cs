@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text.Json;
 
 using SharpNinja.Valhalla.Generation.Benchmarks;
@@ -118,6 +119,25 @@ public sealed class ProcessGenerationBenchmarkHarnessTests
     }
 
     [Fact]
+    public void ComputeStreamSha256_ReportedLengthAboveTwoGiB_StreamsContent()
+    {
+        System.Reflection.MethodInfo? method =
+            typeof(ProcessGenerationBenchmarkHarness).GetMethod(
+                "ComputeStreamSha256",
+                System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Static);
+        Assert.NotNull(method);
+
+        byte[] content = [1, 2, 3, 4];
+        using var stream = new ReportedLengthStream(content, (long)int.MaxValue + 1);
+
+        string actual = Assert.IsType<string>(method.Invoke(null, [stream]));
+        string expected = Convert.ToHexString(SHA256.HashData(content)).ToLowerInvariant();
+
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
     public void NashvilleConfiguration_UsesPinnedNativeVolumeContainersAndEqualLimits()
     {
         string repositoryRoot = FindRepositoryRoot();
@@ -181,6 +201,49 @@ public sealed class ProcessGenerationBenchmarkHarnessTests
                 useNativeVolumes = true,
             },
         };
+
+    private sealed class ReportedLengthStream(byte[] content, long reportedLength) : Stream
+    {
+        private readonly MemoryStream inner = new(content, writable: false);
+
+        public override bool CanRead => true;
+
+        public override bool CanSeek => true;
+
+        public override bool CanWrite => false;
+
+        public override long Length => reportedLength;
+
+        public override long Position
+        {
+            get => inner.Position;
+            set => inner.Position = value;
+        }
+
+        public override void Flush() => inner.Flush();
+
+        public override int Read(byte[] buffer, int offset, int count) =>
+            inner.Read(buffer, offset, count);
+
+        public override int Read(Span<byte> buffer) => inner.Read(buffer);
+
+        public override long Seek(long offset, SeekOrigin origin) => inner.Seek(offset, origin);
+
+        public override void SetLength(long value) => throw new NotSupportedException();
+
+        public override void Write(byte[] buffer, int offset, int count) =>
+            throw new NotSupportedException();
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                inner.Dispose();
+            }
+
+            base.Dispose(disposing);
+        }
+    }
 
     private static string FindRepositoryRoot()
     {

@@ -1,0 +1,4 @@
+The bundle contains this ref:
+be1e4af8ece5aa02d12d194056ed8387ca331663 refs/heads/codex/pooled-node-frontier
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1

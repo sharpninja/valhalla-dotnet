@@ -36,3 +36,5 @@ artifacts/*.json
 # Managed generation build artifacts and reproducibility scratch
 artifacts/generation/
 artifacts/repro-second/
+
+.worktrees/

@@ -17,7 +17,7 @@
     "hostMemoryGiB": 31.9,
     "dockerCpuLimit": 16,
     "dockerMemoryLimitGiB": 15.0,
-    "storage": "PAYTON-DESKTOP F: Windows bind mount"
+    "storage": "LAB-OMARCHY F: Windows bind mount"
   },
   "official": {
     "container": "ghcr.io/valhalla/valhalla:3.8.3",

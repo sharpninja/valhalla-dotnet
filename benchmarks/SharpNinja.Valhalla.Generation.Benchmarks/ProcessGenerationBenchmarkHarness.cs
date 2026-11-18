@@ -842,8 +842,20 @@ public sealed partial class ProcessGenerationBenchmarkHarness
             new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
     }
 
-    private static string ComputeFileSha256(string path) =>
-        Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+    private static string ComputeFileSha256(string path)
+    {
+        using var stream = new FileStream(
+            path,
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.Read,
+            bufferSize: 1024 * 1024,
+            FileOptions.SequentialScan);
+        return ComputeStreamSha256(stream);
+    }
+
+    private static string ComputeStreamSha256(Stream stream) =>
+        Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
 
     private static string ComputeTreeSha256(string directory)
     {
