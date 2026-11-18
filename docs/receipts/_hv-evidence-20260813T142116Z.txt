@@ -1,0 +1,70 @@
+HV-EVIDENCE stamp=20260813T142116Z
+=== PLUGIN STATUS ===
+{"status":"available","agent":"GrokCode","namespaces":["workflow.sessionlog","workflow.todo","workflow.requirements","workflow.triage","workflow.graphrag","workflow.memory","workflow.failsafe"],"requirementMethods":["workflow.requirements.listLayers","workflow.requirements.createLayer","workflow.requirements.updateLayer","workflow.requirements.effective"],"requirementClientMethods":["client.Requirements.ListRequirementLayersAsync","client.Requirements.CreateRequirementLayerAsync","client.Requirements.UpdateRequirementLayerAsync","client.Requirements.GetEffectiveRequirementsAsync"],"cacheDir":"F:\\GitHub\\valhalla-dotnet\\.mcpServer\\grok","hasSession":true,"hasCurrentTurn":true,"pendingCount":0,"pendingTurnCount":0,"failsafeDir":"F:\\GitHub\\valhalla-dotnet\\.mcpServer\\grok\\failsafe","failsafeCount":0,"failsafeQuarantineCount":0}
+
+=== GIT ===
+HEAD=8c380dce9185a815457310f4e93d3a92f7469540
+BRANCH=codex/pooled-node-frontier
+STATUS-SHORT:
+[31m??[m docs/receipts/_byrd-red-runtime-AC001-002-004-006-20260813T141400Z.log
+[31m??[m docs/receipts/_byrd-red-runtime-AC001-002-004-006-20260813T141500Z.log
+[31m??[m docs/receipts/_byrd-red-runtime-AC001-002-004-006-20260813T141600Z.log
+[31m??[m docs/receipts/_hostile-test-run-20260813T081655Z.log
+[31m??[m docs/receipts/_hv-collect-precise.ps1
+[31m??[m docs/receipts/_hv-evidence-20260813T142116Z.txt
+[31m??[m docs/receipts/_hv-session-ids.json
+DIFF-SRC-TESTS:
+(empty)
+LOG:
+[33m8c380dc[m test(generation): tighten AC-004 and record full red-green
+[33m040c991[m docs(generation): red-green AC cycle and add-profile session proof
+[33m5bf2b7d[m docs(generation): hostile DISAGREE on Byrd ordering for FR-021 AC
+[33m26270e7[m test(generation): AC unit coverage for pooled design FR-021
+[33m356f00f[m docs(generation): hostile validation AGREE for pool heap fixes
+[33mdc89ea8[m fix(generation): recycle pools and drop extract string intern
+[33md5bb6e7[m docs(generation): audit pooled path design-principle violations
+[33m59393e2[m docs(generation): L48 peak memory report ~14.3 GiB WS before restriction budget fail
+[33mfd55017[m fix(generation): raise L48 peak probe scratch budget for full US semantic store
+[33m535caa6[m fix(generation): accurate HEARTBEAT stage inference for L48 probe
+[33m527dd47[m feat(generation): HEARTBEAT progress lines for L48 peak probe
+[33m27645b2[m fix(generation): robust cleanup for L48 peak probe work dirs
+merge-base-dc89ea8-26270e7-exit=0
+merge-base-26270e7-HEAD-exit=0
+=== INTERN GREP HEAD ===
+(no intern matches on HEAD StoredOsmPbfEntitySource)
+=== INTERN GREP d5bb6e7 ===
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m24[m[36m:[m    private readonly Dictionary<string, int> [1;31mintern[medStringIds = new(StringComparer.Ordinal);
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m25[m[36m:[m    private readonly List<string> [1;31mintern[medStrings = [];
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m304[m[36m:[m    private int [1;31mIntern[mString(string value)
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m306[m[36m:[m        if ([1;31mintern[medStringIds.TryGetValue(value, out int id))
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m311[m[36m:[m        id = [1;31mintern[medStrings.Count;
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m312[m[36m:[m        [1;31mintern[medStrings.Add(value);
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m313[m[36m:[m        [1;31mintern[medStringIds.Add(value, id);
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m324[m[36m:[m        var reader = new PayloadReader(payload, [1;31mintern[medStrings);
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m419[m[36m:[m                WriteInt32(writer, source.[1;31mIntern[mString(member.Role));
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m461[m[36m:[m                WriteInt32(destination, source.[1;31mIntern[mString(tag.Key));
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m462[m[36m:[m                WriteInt32(destination, source.[1;31mIntern[mString(tag.Value));
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m485[m[36m:[m        private readonly IReadOnlyList<string> [1;31mintern[medStrings;
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m490[m[36m:[m            IReadOnlyList<string> [1;31mintern[medStrings)
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m493[m[36m:[m            this.[1;31mintern[medStrings = [1;31mintern[medStrings;
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m580[m[36m:[m            if ((uint)id >= (uint)[1;31mintern[medStrings.Count)
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Pbf/StoredOsmPbfEntitySource.cs[m[36m:[m[32m586[m[36m:[m            return [1;31mintern[medStrings[id];
+=== SHOW 8c380dc STAT ===
+[33mcommit 8c380dce9185a815457310f4e93d3a92f7469540[m
+Author:     Sharp Ninja <ninja@thesharp.ninja>
+AuthorDate: Thu Aug 13 09:17:39 2026 -0500
+Commit:     Sharp Ninja <ninja@thesharp.ninja>
+CommitDate: Thu Aug 13 09:17:39 2026 -0500
+
+    test(generation): tighten AC-004 and record full red-green
+    
+    Reject NonRetainingArrayPool substring match. Runtime RED 4/4 on
+    d5bb6e7 for AC-001/002/004/006; compile RED for AC-003/005; GREEN 6/6.
+
+ ...pts-byrd-red-green-precise-20260813T141800Z.txt |  33 [32m++++[m
+ ...PooledDesignPrincipleTests-20260813T141800Z.log |  12 [32m++[m
+ ...-runtime-AC001-002-004-006-20260813T141700Z.log |  44 [32m+++++[m
+ .../hostile-validator-20260813T141233Z.json        | 159 [32m++++++++++++++++[m
+ .../receipts/hostile-validator-20260813T141233Z.md | 201 [32m+++++++++++++++++++++[m
+ .../Roads/PooledDesignPrincipleTests.cs            |  10 [32m+[m[31m-[m
+ 6 files changed, 457 insertions(+), 2 deletions(-)

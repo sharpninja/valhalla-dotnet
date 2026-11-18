@@ -1424,6 +1424,52 @@ public sealed class PooledRoadRestrictionStageTests
             Directory.Delete(root, recursive: true);
         }
     }
+
+    [Fact]
+    public async Task ApplyAsync_ExistingDestinationDirectoryFailsBeforeManifest()
+    {
+        string root = CreateRoot();
+        try
+        {
+            using CompactOsmSemanticStore semanticStore =
+                await CompactOsmSemanticStore.BuildAsync(
+                    new ComplexRestrictionRoadSource(),
+                    SemanticOptions(Path.Combine(root, "semantic")),
+                    TestContext.Current.CancellationToken);
+            string sourceDirectory = Path.Combine(root, "tiles");
+            string destinationDirectory = Path.Combine(root, "restricted-tiles");
+            Directory.CreateDirectory(sourceDirectory);
+            Directory.CreateDirectory(destinationDirectory);
+            bool manifestStarted = false;
+            PooledRoadRestrictionStageOptions options =
+                RestrictionOptions(Path.Combine(root, "restriction-stage")) with
+                {
+                    SourceHashProgressObserver = (_, _) =>
+                        manifestStarted = true,
+                };
+
+            IOException failure = await Assert.ThrowsAsync<IOException>(
+                () => PooledRoadRestrictionStage.ApplyAsync(
+                        sourceDirectory,
+                        destinationDirectory,
+                        semanticStore,
+                        options,
+                        TestContext.Current.CancellationToken)
+                    .AsTask());
+
+            Assert.Contains(
+                "already exists",
+                failure.Message,
+                StringComparison.OrdinalIgnoreCase);
+            Assert.False(manifestStarted);
+            Assert.False(Directory.Exists(options.WorkingDirectory));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     [Fact]
     public async Task ApplyAsync_TinyBudgetRejectsBeforeManifestConstruction()
     {

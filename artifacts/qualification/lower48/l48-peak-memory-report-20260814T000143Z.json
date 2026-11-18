@@ -1,0 +1,65 @@
+{
+  "campaign": "Lower48PeakMemory",
+  "pipeline": "PooledFrontier",
+  "purpose": "GCP cost projection inputs: full us-lower48 pooled peak memory",
+  "branchSha": "2fa2e96cf8ac801222befbfe1eed7b00a65c3fae",
+  "pbfPath": "E:\\valhalla-qual\\pbf\\us-lower48.osm.pbf",
+  "pbfSha256": "A195FD9408BDD1599DD0BE81ED6DD521F5029557B409DFE6D22FBA983A73B2C3",
+  "pbfSizeBytes": 12077262565,
+  "machine": {
+    "hostName": "PAYTON-LEGION2",
+    "vCpu": 16,
+    "memoryGiB": 23.37,
+    "freeDiskGiBAtStart": null
+  },
+  "config": {
+    "maxDopRequested": 4,
+    "memoryBudgetGiB": 16,
+    "scratchBudgetGiB": 10000,
+    "heartbeatSeconds": 30,
+    "intermediateStorage": "MemoryMapped",
+    "gridDivisions": 8,
+    "hierarchy": false,
+    "shortcuts": false
+  },
+  "runs": [
+    {
+      "index": 0,
+      "role": "measured",
+      "pipeline": "PooledFrontier",
+      "durationSeconds": 44937.15,
+      "peakIntermediateMemoryBytes": 0,
+      "peakWorkingSetBytes": 15220834304,
+      "peakPrivateBytes": 5815255040,
+      "peakGcHeapBytes": 5344244224,
+      "resourceMetricsHighWaterMarkBytes": 0,
+      "scratchHighWaterMarkBytes": 0,
+      "selectedDop": 0,
+      "tileCount": 0,
+      "outputTreeSha256": "NONE",
+      "success": false,
+      "failure": "System.IO.IOException: Restriction-stage destination 'E:\\valhalla-qual\\lower48-peak\\run-0-20260814T000143Z-tiles' already exists.\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ApplyAsync(String sourceTileDirectory, String destinationTileDirectory, CompactOsmSemanticStore semanticStore, PooledRoadRestrictionStageOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 182\r\n   at SharpNinja.Valhalla.Generation.Roads.ManagedRoadGraphBuilder.BuildPooledFrontierAsync(ManagedRoadGraphBuildRequest request, TileBuilderConfig tileBuilderConfig, String intermediateDirectory, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\ManagedRoadGraphBuilder.cs:line 342\r\n   at SharpNinja.Valhalla.Generation.Roads.ManagedRoadGraphBuilder.BuildAsync(ManagedRoadGraphBuildRequest request, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\ManagedRoadGraphBuilder.cs:line 126\r\n   at Program.<Main>$(String[] args) in E:\\valhalla-qual\\lower48-peak\\runner-20260814T000143Z\\Program.cs:line 205",
+      "resourceMetrics": null,
+      "processExit": 2,
+      "unrestrictedGphFiles": 15371,
+      "unrestrictedGphGiB": 20.82
+    }
+  ],
+  "peaks": {
+    "maxPeakWorkingSetBytes": 15220834304,
+    "maxPeakWorkingSetGiB": 14.176,
+    "maxPeakIntermediateMemoryBytes": 0,
+    "maxPeakIntermediateMemoryGiB": 0.0,
+    "peakGcHeapBytes": 5344244224,
+    "peakPrivateBytes": 5815255040
+  },
+  "verdict": {
+    "status": "lab-capacity-measurement-failed",
+    "formalBarMet": false,
+    "formalPass": false,
+    "success": false,
+    "notes": "Full us-lower48 pooled probe ran on PAYTON-LEGION2. Restriction-index scratch undersize was NOT the fail reason. Pipeline wrote 15371 unrestricted .gph tiles then failed because L48PeakMemoryProgram pre-created an empty OutputDirectory and PooledRoadRestrictionStage refuses an existing destination. Wrapper campaign writer was killed at 36000s harness timeout; this report is assembled from the process run JSON after L48Peak.exe exited."
+  },
+  "sourceRunJson": "E:\\valhalla-qual\\lower48-peak\\run-0-20260814T000143Z.json",
+  "generatedUtc": "2026-08-14T12:34:03.2924357Z"
+}

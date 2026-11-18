@@ -1,0 +1,51 @@
+{
+  "campaign": "Lower48PeakMemory",
+  "pipeline": "PooledFrontier",
+  "purpose": "GCP cost projection inputs: full us-lower48 pooled peak memory",
+  "branchSha": "2fa2e96cf8ac801222befbfe1eed7b00a65c3fae",
+  "pbfPath": "E:\\valhalla-qual\\pbf\\us-lower48.osm.pbf",
+  "machine": {
+    "hostName": "PAYTON-LEGION2",
+    "vCpu": 16,
+    "memoryGiB": 23.37
+  },
+  "config": {
+    "maxDopRequested": 4,
+    "memoryBudgetGiB": 16,
+    "scratchBudgetGiB": 10000,
+    "heartbeatSeconds": 30
+  },
+  "runs": [
+    {
+      "index": 0,
+      "role": "measured",
+      "pipeline": "PooledFrontier",
+      "stamp": "20260816T050748Z",
+      "durationSeconds": 47378.509,
+      "peakIntermediateMemoryBytes": 0,
+      "peakWorkingSetBytes": 15901376512,
+      "peakPrivateBytes": 5777268736,
+      "peakGcHeapBytes": 5342579040,
+      "tileCount": 0,
+      "outputTreeSha256": "NONE",
+      "success": false,
+      "failure": "System.IO.InvalidDataException: OSM relation 17965778 contains an invalid or unsupported conditional restriction.\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.ResolveTimeDomains(CompactOsmSemanticStore semanticStore, GenerationRestrictionRecord source, ComplexRestrictionSemanticProjection projection) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 438\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.EmitProjectionRecords(CompactOsmSemanticStore semanticStore, IIntermediateSequenceStore`1 forward, IIntermediateSequenceStore`1 reverse, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 287\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.BuildAsync(CompactOsmSemanticStore semanticStore, ComplexRestrictionSequenceSetOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 162\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.BuildAsync(CompactOsmSemanticStore semanticStore, ComplexRestrictionSequenceSetOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 238\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ApplyAsync(String sourceTileDirectory, String destinationTileDirectory, CompactOsmSemanticStore semanticStore, PooledRoadRestrictionStageOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 260\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ResolveStageOutcome(PooledRoadRestrictionStageReceipt receipt, Exception operationFailure, Exception cleanupFailure) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 545\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ApplyAsync(String sourceTileDirectory, String destinationTileDirectory, CompactOsmSemanticStore semanticStore, PooledRoadRestrictionStageOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 525\r\n   at SharpNinja.Valhalla.Generation.Roads.ManagedRoadGraphBuilder.BuildPooledFrontierAsync(ManagedRoadGraphBuildRequest request, TileBuilderConfig tileBuilderConfig, String intermediateDirectory, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\ManagedRoadGraphBuilder.cs:line 342\r\n   at SharpNinja.Valhalla.Generation.Roads.ManagedRoadGraphBuilder.BuildAsync(ManagedRoadGraphBuildRequest request, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\ManagedRoadGraphBuilder.cs:line 126\r\n   at Program.<Main>$(String[] args) in E:\\valhalla-qual\\lower48-peak\\runner-20260816T050748Z\\Program.cs:line 204",
+      "processExit": null
+    }
+  ],
+  "peaks": {
+    "maxPeakWorkingSetBytes": 15901376512,
+    "maxPeakWorkingSetGiB": 14.809,
+    "peakGcHeapBytes": 5342579040,
+    "peakPrivateBytes": 5777268736
+  },
+  "verdict": {
+    "status": "lab-capacity-measurement-failed",
+    "formalBarMet": false,
+    "formalPass": false,
+    "success": false,
+    "notes": "Full us-lower48 pooled probe failed. durationSec=47378.509 peakWs=15901376512 failure=System.IO.InvalidDataException: OSM relation 17965778 contains an invalid or unsupported conditional restriction.\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.ResolveTimeDomains(CompactOsmSemanticStore semanticStore, GenerationRestrictionRecord source, ComplexRestrictionSemanticProjection projection) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 438\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.EmitProjectionRecords(CompactOsmSemanticStore semanticStore, IIntermediateSequenceStore`1 forward, IIntermediateSequenceStore`1 reverse, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 287\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.BuildAsync(CompactOsmSemanticStore semanticStore, ComplexRestrictionSequenceSetOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 162\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.ComplexRestrictionSequenceSet.BuildAsync(CompactOsmSemanticStore semanticStore, ComplexRestrictionSequenceSetOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\ComplexRestrictionSequenceSet.cs:line 238\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ApplyAsync(String sourceTileDirectory, String destinationTileDirectory, CompactOsmSemanticStore semanticStore, PooledRoadRestrictionStageOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 260\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ResolveStageOutcome(PooledRoadRestrictionStageReceipt receipt, Exception operationFailure, Exception cleanupFailure) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 545\r\n   at SharpNinja.Valhalla.Generation.Roads.Frontier.PooledRoadRestrictionStage.ApplyAsync(String sourceTileDirectory, String destinationTileDirectory, CompactOsmSemanticStore semanticStore, PooledRoadRestrictionStageOptions options, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\Frontier\\PooledRoadRestrictionStage.cs:line 525\r\n   at SharpNinja.Valhalla.Generation.Roads.ManagedRoadGraphBuilder.BuildPooledFrontierAsync(ManagedRoadGraphBuildRequest request, TileBuilderConfig tileBuilderConfig, String intermediateDirectory, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\ManagedRoadGraphBuilder.cs:line 342\r\n   at SharpNinja.Valhalla.Generation.Roads.ManagedRoadGraphBuilder.BuildAsync(ManagedRoadGraphBuildRequest request, CancellationToken cancellationToken) in F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\src\\SharpNinja.Valhalla.Generation\\Roads\\ManagedRoadGraphBuilder.cs:line 126\r\n   at Program.<Main>$(String[] args) in E:\\valhalla-qual\\lower48-peak\\runner-20260816T050748Z\\Program.cs:line 204"
+  },
+  "sourceRunJson": "E:\\valhalla-qual\\lower48-peak\\run-0-20260816T050748Z.json",
+  "generatedUtc": "2026-08-16T18:17:55.4883068Z"
+}

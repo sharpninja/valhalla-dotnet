@@ -1,0 +1,50 @@
+{
+  "campaign": "Lower48PeakMemory",
+  "pipeline": "PooledFrontier",
+  "purpose": "GCP cost projection inputs: full us-lower48 pooled peak memory",
+  "branchSha": "2fa2e96cf8ac801222befbfe1eed7b00a65c3fae",
+  "pbfPath": "E:\\valhalla-qual\\pbf\\us-lower48.osm.pbf",
+  "machine": {
+    "hostName": "PAYTON-LEGION2",
+    "vCpu": 16,
+    "memoryGiB": 23.37
+  },
+  "config": {
+    "maxDopRequested": 4,
+    "memoryBudgetGiB": 16,
+    "scratchBudgetGiB": 10000,
+    "heartbeatSeconds": 30
+  },
+  "runs": [
+    {
+      "index": 0,
+      "role": "measured",
+      "pipeline": "PooledFrontier",
+      "stamp": "20260816T182233Z",
+      "durationSeconds": 69314.036,
+      "peakIntermediateMemoryBytes": 5011430921,
+      "peakWorkingSetBytes": 13858918400,
+      "peakPrivateBytes": 42423427072,
+      "peakGcHeapBytes": 40950172776,
+      "tileCount": 15371,
+      "outputTreeSha256": "7DE5B82AEFC104B95808A50317C5EAF9CB134F209BD2C8E2BF53CDD58639E5F5",
+      "success": true,
+      "failure": ""
+    }
+  ],
+  "peaks": {
+    "maxPeakWorkingSetBytes": 13858918400,
+    "maxPeakWorkingSetGiB": 12.907,
+    "peakGcHeapBytes": 40950172776,
+    "peakPrivateBytes": 42423427072
+  },
+  "verdict": {
+    "status": "lab-capacity-measurement-success",
+    "formalBarMet": false,
+    "formalPass": false,
+    "success": true,
+    "notes": "Full us-lower48 pooled probe completed on PAYTON-LEGION2. Lab peak receipt only. Not a formal 32/64/1TiB pass."
+  },
+  "sourceRunJson": "E:\\valhalla-qual\\lower48-peak\\run-0-20260816T182233Z.json",
+  "generatedUtc": "2026-08-17T13:38:12.6114936Z"
+}

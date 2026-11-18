@@ -1,0 +1,618 @@
+HV-MCP stamp=20260813T142223Z session=GrokSubagentHostile-20260813T142223Z-hostile-precise-byrd request=req-20260813T142223Z-001-hostile-validate-precise-byrd
+=== MARKER SIGNATURE ===
+computed=5D4F5466D3251689E2C0FD1C680B4B6BFDEDAB3A5F9667DD9F8E2F22D74115FD
+expected=5D4F5466D3251689E2C0FD1C680B4B6BFDEDAB3A5F9667DD9F8E2F22D74115FD
+signatureMatch=True
+=== HEALTH NONCE ===
+nonceSent=f9dc9bbb90764db5a7e60aef9dc6876b
+health={"status":"Healthy","version":"1.4.26+bd8a8d9e8cc3221bd25e7ce29479b460bc21b19e","checks":[{"name":"self","status":"Healthy","description":null,"duration":0.0034},{"name":"upstream","status":"Healthy","description":"Federation disabled.","duration":0.0044}],"nonce":"f9dc9bbb90764db5a7e60aef9dc6876b","storage":"reachable"}
+nonceEchoed=True
+=== BOOTSTRAP ===
+----- INVOKE workflow.sessionlog.bootstrap -----
+type: result
+payload:
+  requestId: req-20260813T142225Z-f345
+  result:
+    initialized: true
+  deprecated: true
+
+---
+
+=== OPEN SESSION ===
+----- INVOKE workflow.sessionlog.openSession -----
+
+=== BEGIN TURN ===
+----- INVOKE workflow.sessionlog.beginTurn -----
+
+=== QUERY PARENT SESSION ===
+----- INVOKE workflow.sessionlog.queryHistory -----
+type: result
+payload:
+  requestId: req-20260813T142232Z-f1fd
+  result:
+  - agent: GrokCode
+    sessionId: GrokCode-20260813T135939Z-finish-byrd-pool-ac
+    title: ''
+    model: grok
+    started:
+      dateTime: 2026-08-13T13:59:44.0000000
+      utcDateTime: 2026-08-13T13:59:44.0000000Z
+      localDateTime: 2026-08-13T08:59:44.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 13
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 59
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 44
+      ticks: 639222263840000000
+      utcTicks: 639222263840000000
+      timeOfDay: 13:59:44
+      year: 2026
+    lastUpdated:
+      dateTime: 2026-08-13T14:01:37.0000000
+      utcDateTime: 2026-08-13T14:01:37.0000000Z
+      localDateTime: 2026-08-13T09:01:37.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 14
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 1
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 37
+      ticks: 639222264970000000
+      utcTicks: 639222264970000000
+      timeOfDay: 14:01:37
+      year: 2026
+    status: in_progress
+    turnCount: 1
+    tags: []
+    filesModifiedCount: 1
+  deprecated: true
+
+---
+
+=== QUERY THIS SESSION ===
+----- INVOKE workflow.sessionlog.queryHistory -----
+type: result
+payload:
+  requestId: req-20260813T142234Z-32b7
+  result:
+  - agent: GrokSubagentHostile
+    sessionId: GrokSubagentHostile-20260813T142223Z-hostile-precise-byrd
+    title: Hostile validate precise six-AC red-green
+    model: grok
+    started: &o0
+      dateTime: 2026-08-13T14:22:29.0000000
+      utcDateTime: 2026-08-13T14:22:29.0000000Z
+      localDateTime: 2026-08-13T09:22:29.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 14
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 22
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 29
+      ticks: 639222277490000000
+      utcTicks: 639222277490000000
+      timeOfDay: 14:22:29
+      year: 2026
+    lastUpdated: *o0
+    status: in_progress
+    turnCount: 1
+    tags: []
+    filesModifiedCount: 0
+  - agent: GrokSubagentHostile
+    sessionId: GrokSubagentHostile-20260813T140707Z-hostile-byrd-pool
+    title: Hostile validate Byrd pool AC remediations
+    model: grok
+    started:
+      dateTime: 2026-08-13T14:08:03.0000000
+      utcDateTime: 2026-08-13T14:08:03.0000000Z
+      localDateTime: 2026-08-13T09:08:03.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 14
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 8
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 3
+      ticks: 639222268830000000
+      utcTicks: 639222268830000000
+      timeOfDay: 14:08:03
+      year: 2026
+    lastUpdated:
+      dateTime: 2026-08-13T14:12:29.0000000
+      utcDateTime: 2026-08-13T14:12:29.0000000Z
+      localDateTime: 2026-08-13T09:12:29.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 14
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 12
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 29
+      ticks: 639222271490000000
+      utcTicks: 639222271490000000
+      timeOfDay: 14:12:29
+      year: 2026
+    status: in_progress
+    turnCount: 1
+    tags:
+    - hostile-validator
+    - FR-VALHALLA-021
+    - Byrd-v4
+    - AC-POOL
+    filesModifiedCount: 4
+  - agent: GrokSubagentHostile
+    sessionId: GrokSubagentHostile-20260813T134940Z-pool-fr021
+    title: User prompt
+    model: grok
+    started:
+      dateTime: 2026-08-13T13:49:42.0000000
+      utcDateTime: 2026-08-13T13:49:42.0000000Z
+      localDateTime: 2026-08-13T08:49:42.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 13
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 49
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 42
+      ticks: 639222257820000000
+      utcTicks: 639222257820000000
+      timeOfDay: 13:49:42
+      year: 2026
+    lastUpdated:
+      dateTime: 2026-08-13T13:50:17.0000000
+      utcDateTime: 2026-08-13T13:50:17.0000000Z
+      localDateTime: 2026-08-13T08:50:17.0000000-05:00
+      date: 2026-08-13T00:00:00.0000000
+      day: 13
+      dayOfWeek: Thursday
+      dayOfYear: 225
+      hour: 13
+      millisecond: 0
+      microsecond: 0
+      nanosecond: 0
+      minute: 50
+      month: 8
+      offset: 00:00:00
+      totalOffsetMinutes: 0
+      second: 17
+      ticks: 639222258170000000
+      utcTicks: 639222258170000000
+      timeOfDay: 13:50:17
+      year: 2026
+    status: in_progress
+    turnCount: 1
+    tags: []
+    filesModifiedCount: 0
+  deprecated: true
+
+---
+
+=== GETFR 021 ===
+----- INVOKE workflow.requirements.getFr -----
+type: result
+payload:
+  requestId: req-20260813T142235Z-5083
+  result:
+    id: FR-VALHALLA-021
+    title: Pooled generation path bounds managed heap via recycled value-type pools
+    description: The pooled road-generation path (PHASE-MJOLNIRFRONTIER-001) must keep live managed state chunk-scoped and recycled. No extract-scoped string intern tables, recycled tag dictionaries on rehydrate, retaining node-arena slab pools, no per-way ToArray node-ref copies on hot paths, and pooled edge-shape rehydrate with ReturnShape.
+    status: in_progress
+    priority: critical
+    area: VALHALLA
+    notes: AC-POOL-001/002/004/006 have runtime RED against d5bb6e7 (4/4 fail). AC-POOL-003/005 have compile RED (CS1501/CS1061). All six GREEN on HEAD 6/6.
+    acceptanceCriteria:
+    - id: AC-POOL-001
+      text: 'StoredOsmPbfEntitySource has no extract-scoped string intern fields or InternString method. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields'
+      isSatisfied: true
+      evidence: 'RUNTIME RED internedStringIds present: docs/receipts/_byrd-red-runtime-AC001-002-004-006-20260813T141700Z.log. GREEN 6/6: docs/receipts/_byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log'
+    - id: AC-POOL-002
+      text: 'Way replay reuses OsmPbfTransientTagDictionary across entities and does not share interned string instances. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern'
+      isSatisfied: true
+      evidence: 'RUNTIME RED Assert.False intern reuse Expected False Actual True: _byrd-red-runtime-AC001-002-004-006-20260813T141700Z.log. GREEN: _byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log'
+    - id: AC-POOL-003
+      text: 'CompactOsmSemanticStore.ReadTags(tagReference, destination) returns the same destination instance. TDD: PooledDesignPrincipleTests.CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary'
+      isSatisfied: true
+      evidence: 'COMPILE RED CS1501 no 2-arg ReadTags: _byrd-red-PooledDesignPrincipleTests-20260813T140100Z.log. GREEN: _byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log'
+    - id: AC-POOL-004
+      text: 'PooledNodeArena default pools are stage-owned RetainingArrayPool that recycle slabs. TDD: PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs'
+      isSatisfied: true
+      evidence: 'RUNTIME RED NonRetainingArrayPool name: _byrd-red-runtime-AC001-002-004-006-20260813T141700Z.log Failed 4/4. GREEN: _byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log'
+    - id: AC-POOL-005
+      text: 'DurableFrontierEdgeSink.ReadShape + ReturnShape reuses exact-length array. TDD: PooledDesignPrincipleTests.DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray'
+      isSatisfied: true
+      evidence: 'COMPILE RED CS1061 no ReturnShape: _byrd-red-PooledDesignPrincipleTests-20260813T140100Z.log. GREEN: _byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log'
+    - id: AC-POOL-006
+      text: 'Non-span IOsmPbfVisitor way replay provides ArraySegment node refs. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray'
+      isSatisfied: true
+      evidence: 'RUNTIME RED expected ArraySegment actual ulong[]: _byrd-red-runtime-AC001-002-004-006-20260813T141700Z.log. GREEN: _byrd-green-PooledDesignPrincipleTests-20260813T141800Z.log'
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:36.4379058+00:00
+    updatedAt: 2026-08-13T14:22:36.4379953+00:00
+  deprecated: true
+
+---
+
+=== GETFR 020 ===
+----- INVOKE workflow.requirements.getFr -----
+type: result
+payload:
+  requestId: req-20260813T142237Z-348b
+  result:
+    id: FR-VALHALLA-020
+    title: Production qualification and official-container replacement
+    description: The managed generation toolchain shall replace the official container only after passing deterministic semantic, route, performance, memory, Lower-48 cadence, stability, overlay-compatibility, canary, and rollback qualification.
+    status: pending
+    priority: critical
+    area: VALHALLA
+    acceptanceCriteria:
+    - id: AC-VALHALLA-020-01
+      text: 'Five alternating Nashville runs prove managed median time at least 20 percent faster than official 3.8.3. TDD: GenerationQualificationTests.NashvilleManagedMedian_IsAtLeastTwentyPercentFaster'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-02
+      text: 'Nashville managed peak memory is no more than 1.25 times official peak memory. TDD: GenerationQualificationTests.NashvilleManagedMemory_IsWithinApprovedRatio'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-03
+      text: 'Managed output size is no more than 1.05 times official output for equivalent features. TDD: GenerationQualificationTests.NashvilleOutputSize_IsWithinApprovedRatio'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-04
+      text: 'Five managed runs produce an identical output-tree hash. TDD: GenerationQualificationTests.NashvilleOutput_IsDeterministicAcrossFiveRuns'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-05
+      text: 'Lower-48 completes within 24 hours on the declared 32-vCPU, 64-GiB, 1-TiB-scratch reference worker. TDD: GenerationQualificationTests.Lower48_CompletesWithinReferenceEnvelope'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-06
+      text: 'Lower-48 output passes the semantic parity and representative route matrix. TDD: GenerationQualificationTests.Lower48_PassesSemanticAndRouteValidation'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-07
+      text: 'Injected termination during every resumable stage recovers without corrupting the active generation. TDD: GenerationQualificationTests.InterruptedBuild_ResumesWithoutCorruptingActiveGeneration'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-08
+      text: 'Ten consecutive Nashville builds and seven consecutive daily Lower-48 staging builds complete without crash, OOM, validation failure, or skipped test. TDD: GenerationQualificationTests.StabilityWindow_HasNoFailedGeneration'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-09
+      text: 'Traffic and closure overlays remain separate pipelines and reject a graph SHA or generation mismatch. TDD: GenerationTrafficCompatibilityTests.OverlayMismatch_IsRejectedBeforePublication'
+      isSatisfied: false
+    - id: AC-VALHALLA-020-10
+      text: 'Managed generation becomes canonical only after canary, rollback, and production-readiness gates pass. TDD: GenerationPromotionContractTests.ManagedCanonicalPromotion_RequiresEveryQualificationReceipt'
+      isSatisfied: false
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:38.0210761+00:00
+    updatedAt: 2026-08-13T14:22:38.0211634+00:00
+  deprecated: true
+
+---
+
+=== GETTR POOL ===
+----- INVOKE workflow.requirements.getTr -----
+type: result
+payload:
+  requestId: req-20260813T142238Z-b3cd
+  result:
+    id: TR-VALHALLA-POOL-061
+    title: No extract-scoped PBF string intern table
+    description: StoredOsmPbfEntitySource intermediate payloads store tags and roles as length-prefixed UTF-8 without extract-lifetime string intern tables.
+    status: completed
+    priority: critical
+    area: VALHALLA
+    subarea: POOL
+    acceptanceCriteria:
+    - id: AC-POOL-001
+      text: 'No internedString fields or InternString method. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields'
+      isSatisfied: true
+      evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+    - id: AC-POOL-002
+      text: 'Replay reuses tag dictionary without extract string-instance intern. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern'
+      isSatisfied: true
+      evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:39.6399334+00:00
+    updatedAt: 2026-08-13T14:22:39.6400219+00:00
+  deprecated: true
+
+---
+
+----- INVOKE workflow.requirements.getTr -----
+type: result
+payload:
+  requestId: req-20260813T142240Z-66d1
+  result:
+    id: TR-VALHALLA-POOL-062
+    title: Recycled tag dictionary rehydrate
+    description: CompactOsmMetadataStore and CompactOsmSemanticStore ReadTags fill OsmPbfTransientTagDictionary instead of allocating a new Dictionary per call.
+    status: completed
+    priority: critical
+    area: VALHALLA
+    subarea: POOL
+    acceptanceCriteria:
+    - id: AC-POOL-003
+      text: 'ReadTags with destination returns same dictionary instance. TDD: PooledDesignPrincipleTests.CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary'
+      isSatisfied: true
+      evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:41.3018992+00:00
+    updatedAt: 2026-08-13T14:22:41.3019892+00:00
+  deprecated: true
+
+---
+
+----- INVOKE workflow.requirements.getTr -----
+type: result
+payload:
+  requestId: req-20260813T142242Z-e6e3
+  result:
+    id: TR-VALHALLA-POOL-063
+    title: Retaining node-arena slab pools
+    description: PooledNodeArena default ArrayPool implementations retain and Return arrays via RetainingArrayPool.
+    status: completed
+    priority: critical
+    area: VALHALLA
+    subarea: POOL
+    acceptanceCriteria:
+    - id: AC-POOL-004
+      text: 'Default pools are stage-owned RetainingArrayPool and recycle slabs. TDD: PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs'
+      isSatisfied: true
+      evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:42.9545924+00:00
+    updatedAt: 2026-08-13T14:22:42.9546852+00:00
+  deprecated: true
+
+---
+
+----- INVOKE workflow.requirements.getTr -----
+type: result
+payload:
+  requestId: req-20260813T142243Z-5dfd
+  result:
+    id: TR-VALHALLA-POOL-064
+    title: Pooled edge shape rehydrate with ReturnShape
+    description: DurableFrontierEdgeSink.ReadShape returns exact-length arrays from a retaining pool; callers ReturnShape after use.
+    status: completed
+    priority: high
+    area: VALHALLA
+    subarea: POOL
+    acceptanceCriteria:
+    - id: AC-POOL-005
+      text: 'ReadShape after ReturnShape reuses same array instance. TDD: PooledDesignPrincipleTests.DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray'
+      isSatisfied: true
+      evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:44.5501276+00:00
+    updatedAt: 2026-08-13T14:22:44.5502187+00:00
+  deprecated: true
+
+---
+
+----- INVOKE workflow.requirements.getTr -----
+type: result
+payload:
+  requestId: req-20260813T142245Z-f33b
+  result:
+    id: TR-VALHALLA-POOL-065
+    title: Way node-ref hot path avoids permanent ToArray ownership
+    description: StoredOsmPbfEntitySource non-span visitor path rents ArrayPool ulong storage and presents ArraySegment rather than ToArray permanent ownership.
+    status: completed
+    priority: high
+    area: VALHALLA
+    subarea: POOL
+    acceptanceCriteria:
+    - id: AC-POOL-006
+      text: 'Non-span visitor receives ArraySegment node refs. TDD: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray'
+      isSatisfied: true
+      evidence: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:46.1504605+00:00
+    updatedAt: 2026-08-13T14:22:46.1505514+00:00
+  deprecated: true
+
+---
+
+=== GETTEST 021 ===
+----- INVOKE workflow.requirements.getTest -----
+type: result
+payload:
+  requestId: req-20260813T142247Z-bf3d
+  result:
+    id: TEST-VALHALLA-021
+    title: Pooled design principle unit coverage
+    description: Unit tests in PooledDesignPrincipleTests cover AC-POOL-001 through AC-POOL-006.
+    status: completed
+    priority: critical
+    area: VALHALLA
+    testType: unit
+    notes: tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs 6/6 Release pass
+    acceptanceCriteria:
+    - id: AC-POOL-001
+      text: Intern-field absence test passes
+      isSatisfied: true
+      evidence: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_HasNoExtractScopedStringInternFields
+    - id: AC-POOL-002
+      text: Tag dictionary reuse without string intern test passes
+      isSatisfied: true
+      evidence: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_Replay_ReusesTransientTagDictionaryWithoutStringIntern
+    - id: AC-POOL-003
+      text: Semantic ReadTags destination reuse test passes
+      isSatisfied: true
+      evidence: PooledDesignPrincipleTests.CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary
+    - id: AC-POOL-004
+      text: Retaining arena pool test passes
+      isSatisfied: true
+      evidence: PooledDesignPrincipleTests.PooledNodeArena_DefaultPools_AreStageOwnedRetainingAndRecycleSlabs
+    - id: AC-POOL-005
+      text: Shape ReturnShape reuse test passes
+      isSatisfied: true
+      evidence: PooledDesignPrincipleTests.DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray
+    - id: AC-POOL-006
+      text: Non-span way ArraySegment test passes
+      isSatisfied: true
+      evidence: PooledDesignPrincipleTests.StoredOsmPbfEntitySource_NonSpanVisitor_ReceivesWayNodeRefsWithoutOwningToArray
+    scopeStartLayerKey: layer-1
+    createdAt: 2026-08-13T14:22:47.7319959+00:00
+    updatedAt: 2026-08-13T14:22:47.7320913+00:00
+  deprecated: true
+
+---
+
+=== LIST MAPPINGS 021 ===
+----- INVOKE workflow.requirements.listMappings -----
+type: result
+payload:
+  requestId: req-20260813T142248Z-26cf
+  result:
+    items:
+    - frId: FR-VALHALLA-021
+      trId: TR-VALHALLA-POOL-061
+      createdAt: 2026-08-13T14:22:49.2821918+00:00
+    - frId: FR-VALHALLA-021
+      trId: TR-VALHALLA-POOL-062
+      createdAt: 2026-08-13T14:22:49.2825738+00:00
+    - frId: FR-VALHALLA-021
+      trId: TR-VALHALLA-POOL-063
+      createdAt: 2026-08-13T14:22:49.2826448+00:00
+    - frId: FR-VALHALLA-021
+      trId: TR-VALHALLA-POOL-064
+      createdAt: 2026-08-13T14:22:49.2826929+00:00
+    - frId: FR-VALHALLA-021
+      trId: TR-VALHALLA-POOL-065
+      createdAt: 2026-08-13T14:22:49.2827373+00:00
+    - frId: FR-VALHALLA-021
+      testId: TEST-VALHALLA-021
+      createdAt: 2026-08-13T14:22:49.2827842+00:00
+    totalCount: 6
+  deprecated: true
+
+---
+
+=== TODO PLAN-MJOLNIR-001 ===
+----- INVOKE workflow.todo.get -----
+type: result
+payload:
+  requestId: req-20260813T142250Z-ff38
+  result:
+    id: PLAN-MJOLNIR-001
+    title: Replace official Valhalla generation with the production C# toolchain
+    section: Generation
+    priority: high
+    done: false
+    note: >-
+      Gate 2 complete at 81aee89358a89e079b2879c716ff77d5633dd6c1. RED: 7 expected lifecycle/resource failures, 1 legacy compatibility pass, 0 skipped. GREEN: exact Gate 2 suite 8/8 in Debug and Release. Full repository: 1,405 core plus 17 generation tests in both Debug and Release, zero failures/skips/warnings. Package SHA-256 D0278290C7BEECEC10340921C68B3B6AFEA463887B365A6D585A74B3DB723844. Gate 3 complete at 59601c84fbc65b7e8dc603c81ca71021850bdd26. RED: 6 expected xUnit v3 failures, zero passes/skips/warnings. GREEN: exact PBF suite 6/6 in Debug and Release; full repository 23 generation plus 1,405 runtime tests in both configurations, zero failures/skips/warnings. Added one-pass raw/zlib/LZ4 ingestion, pooled buffers, lazy transient tags, typed hostile diagnostics, exactly-once data-block decompression, and legacy semantic parity. K4os 1.3.8 is centrally pinned, MIT licensed, and has no reported vulnerabilities. Package SHA-256 4EDBFF3B124A12816CEAB366EB6A248532E2C2AE72B4D44129C3CDC4CE1FAEA9. Gate 4 complete at 4b871baf5700f48d52e7fe39459c65312144719c. RED: fixed-record stub 4 expected failures; blob/sort stubs 7 expected failures; injected comparison failure reproduced one intermediate-run leak; strict physical-memory accounting exposed 2 append-accounting failures. GREEN: 12/12 focused storage tests in Debug and Release. Full repository: 35 generation plus 1,405 runtime tests in Debug and Release, zero failures/skips/warnings. Added bounded fixed-record and offset-blob stores, deterministic memory-to-mapped spill, bounded LRU mapped-page reads, checksummed manifests, strict scratch and managed-memory bounds, stable bounded-fan-in external merge, and failure cleanup. Package SHA-256 98B7A307A007960B2772CA7FA0752FA31DD2E1C7B2C18D4F57E6EC03C1FE0A35. Gate 5 complete at 4b7d1a2c6c64a226793e8de23bff7a901b586aaf. RED: exact five FR-VALHALLA-017 AC1-5 tests failed 5/5 against deliberate NotSupportedException stubs, zero skips/warnings. GREEN: exact five plus two hostile concurrency tests passed 7/7 in Debug and Release. Full repository passed Debug and Release with 42 generation plus 1,405 runtime tests, zero failures/skips/warnings. Added deterministic PSRS-style stable sorting, bounded-channel work scheduling, FIFO weighted-memory admission, frozen global indexes, discovery/write barriers, deterministic ordered results, and bounded worker-failure/cancellation cleanup. Package SHA-256 ECC06AFA54A555FD86EB119F6F0065D11C3ADAAA0CFE107793AD0D44317B7BE0. Gate 6 complete at 7eac98669caf2159d92bed66c401997c4cabe330. RED: 5/5 focused tests failed as intended, zero passes/skips/warnings. GREEN: focused Generation IO 8/8 and legacy builder/restriction 12/12 in Debug and Release. Full repository passed Debug and Release with 50 generation plus 1,405 runtime tests, zero failures/skips/warnings. Added header-only RandomAccess reads, pooled explicit leases, bounded LRU tile caching, active-lease eviction safety, exact-size single-buffer serialization, Unsafe.SizeOf record writes, and atomic overwrite moves. Package SHA-256 1C48D9277EE623177AA4C878F173E9F1DC5D957D90EAD5D6AE62660B889B7E09. Gate 7 measured SIMD kernels is next. Gate 7 complete at ddd0f60d45451d8a31bc7306d9daad879ed89391. RED: original three FR-VALHALLA-017 SIMD/optimization tests failed 4/4 against stubs; hostile invalid-path test then failed 1/7 while six safety cases passed. GREEN: focused SIMD/optimization/hostile matrix 11/11 in Debug and Release. Scoped format validation passed. Full repository passed Debug and Release with 61 generation plus 1,405 runtime tests, zero failures/skips/warnings. Added scalar-reference AVX2 and ARM64 AdvSimd kernels for bulk XOR, packed-key extraction, and bounds reduction; hardware fallback; secret-free measured optimization receipts; and a gate that retains an accelerated kernel only with at least 5% microbenchmark improvement and no Nashville regression. The kernels remain candidates until Gate 11 measurement; no GPU path was added. Package SHA-256 5AD892F34591ECDB1E70401C5B3D3E0D2425AE6AEAB8FA2D6DF7F1C0AF1BA1B1. Gate 8 Valhalla 3.8.3 road graph parity is next. Gate 8 slice 1 complete at d8c9a1476ec8ff76c0bd7c15c3aefe9043aae46d. RED: header parity tests failed compilation only on missing 3.8.3 APIs; checksum tests then failed compilation only on missing official hash/build-ID utility. GREEN: focused header/checksum parity matrix 6/6 in Debug and Release; complete generation suite 67/67 in Debug and Release; complete runtime suite 1,405/1,405 in Debug and Release, zero failures/skips/warnings. Scoped format validation passed. Implemented 272-byte 3.8.3 header layout with bounding-circle offset, low-48 tile hash/high-16 build ID packing, legacy raw-checksum aliases, folded-MD5 body hashing, order-independent tileset build identity, atomic all-header stamping, and retained 3.7 unused-slot readability. The Nashville graph signature fixture was updated from the prior serialization hash to the proven deterministic 3.8.3 checksum output. Gate 8 road/tag/access/restriction and cross-reader parity slices remain. Gate 8 slice 2 complete at 4c506847ee804080ddaec542d3a0c37569c3d2f8. RED: focused road-parity compilation failed exactly on missing PbfGraphParserOptions.PedestrianAreas and OSMWay.Area. GREEN: focused parity matrix 8/8 in Debug and Release; complete generation suite 67/67 in Debug and Release; complete runtime suite 1,413/1,413 in Debug and Release, zero warnings/failures/skips. Scoped format and diff checks passed. Implemented Valhalla 3.8.3 pedestrian-area tag retention and default policy gate, OSMWay area identity, ordinary-edge exclusion for area rings, and clay/laterite dirt classification. Exact GraphEnhancerParityTests and LinkAndFerryParityTests names now exist. User-owned azure-pipelines.yml remained excluded. Gate 8 restriction, linguistic, validation, predicted-speed, cross-reader, route-differential, and parity-manifest slices remain. Gate 8 slice 3 complete at 7d3aa61 with validator integrity and exact GraphValidationParityTests coverage. RED failed on stale post-bin tile checksum; GREEN recomputes low-48 body hashes with bounded two-pass per-tile I/O, atomically replaces each tile, and stamps one shared tileset build ID. Deterministic Nashville fixture advanced to sha256:17A8D4E0B95C646B62DDD884BA172CFF1A8F3D8692FEFCC1AEF0DE5C27A82861. Validation: focused graph parity 1/1 Debug and Release; Nashville fixture 1/1 Debug and Release; Generation 67/67 Debug and Release; runtime 1,414/1,414 Debug and Release; zero warnings/failures/skips; scoped format/diff clean. Full-suite Release exposed a real BoundedAsyncCache teardown race; fixed independently at c503c5d by withholding infrastructure disposal until all entry cancellation resources complete. Cache validation: 1/1 Debug, 1/1 Release, 20/20 repeated Release; final full matrices remained green. azure-pipelines.yml remains unrelated and unstaged. Gate 8 bounding-circle, linguistic, restriction, predicted-speed, bidirectional-reader, route-differential, and parity-manifest slices remain. Gate 8 slice 4 complete at 26cf6e076f2d477a2e7a60d917bf39c1777ae7b1. Ported Valhalla 3.8.3 minimum/discretized edge bounding circles, exact four-byte packing, paired GraphId/circle bin serialization, aligned offsets, atomic writes, reader access, and coverage validation. RED: the new GraphValidationParity contract initially failed compilation on missing DiscretizedBoundingCircle and GraphTile.GetBoundingCircles; the first full runtime run then failed only the durable Nashville signature guard while 1,414 tests passed. Determinism: two independent Nashville builds produced sha256:964E378F8256F1FEB405B1AFE0DE052FC884D754B41C9E1E4964F76DF5792CE3 before fixture update. GREEN: focused parity 2/2 Debug and Release; Generation 67/67 Debug and Release; runtime 1,415/1,415 Debug and Release; zero warnings/failures/skips; dotnet format changed 0 files; scoped diff check clean. Hostile review ensured empty tiles do not claim circle sections and each stored circle covers its indexed edge shape. azure-pipelines.yml remains unrelated and untouched. Gate 8 linguistic, restriction, predicted-speed, bidirectional-reader, route-differential, and parity-manifest slices remain. Gate 8 slice 5 complete at 08007b3b6f0b477f884b65e41334b4d670883be1. Ported Valhalla 3.8.3 linguistic name, language, pronunciation, and tagged-value semantics with raw binary linguistic records and UTF-8 visible-string decoding. Exact linguistic/parser matrix passed 3/3 Debug and Release; Nashville passed 1/1; full runtime 1,418/1,418 Debug and Release; deterministic graph signature sha256:21466ADFB24216EB4DD083F64EB90A8032BD58A52C54DC2DDAE503375A4FB386; zero warnings/failures/skips. Gate 8 slice 6 complete at e9c775e. Reproduced graph.lua rels_proc normalization for all ten standard, conditional, probable, mode-specific, truck-exempt, and multi-via restrictions. RED expected NoRightTurn but observed NoLeftTurn; GREEN exact matrix passed. Focused restriction/parser 78/78 Debug and Release; Nashville 1/1; full runtime 1,419/1,419 Debug and Release; deterministic graph signature sha256:1FB5C2C64F5655EA9382DBC443EA2ADF852B1F2DC8BCA989A0E7FC789EB52DFB; zero warnings/failures/skips. Canonical lane overlay remapped by unchanged node pairs. azure-pipelines.yml remains unrelated and untouched. Gate 8 predicted-speed, bidirectional-reader, route-differential, and parity-manifest slices remain. Gate 8 slice 7 complete at 851d1c4. Added Valhalla 3.8.3 historical/predicted speed profile generation with duplicate-profile offset sharing, exact 200-coefficient serialization, free/constrained speed preservation, reader access, and profile preservation across later tile rewrites. RED compilation failed only on missing AddPredictedSpeed and PredictedSpeed APIs. GREEN focused predicted/tile-builder matrix passed 14/14 Debug and Release; full solution passed 67 generation plus 1,423 runtime tests in Debug and Release; zero warnings/failures/skips; scoped format and diff checks passed. azure-pipelines.yml remains unrelated and untouched. Gate 8 bidirectional-reader, route-differential, and parity-manifest slices remain. Gate 8 bidirectional-reader RED: pinned official 3.8.3 Monaco fixture added (commit a60c7cb, image digest sha256:70b45295..., PBF SHA-256 D61B6F...); exact xUnit v3 test BidirectionalTileCompatibilityTests.ManagedAndOfficialReaders_CrossReadTiles fails compilation only because the new Qualification reader types do not yet exist (CS0234), zero skips. The test requires managed reading of all four official tiles and the pinned stock valhalla_export_edges GraphReader to traverse managed tiles with no network and bounded CPU, memory, time, and output. Gate 8 bidirectional-reader slice complete at bbbe0e6. The first stock valhalla_export_edges probe was rejected after its enforced two-minute timeout and its root-owned container was stopped; qualification now uses bounded one-shot stock valhalla_service locate while preserving GraphReader-backed evidence. ManagedValhallaTileSetReader opens/traverses every official tile and fails closed on path/header/length/checksum mismatch. OfficialValhallaContainerTileSetReader requires a sha256-pinned image, --pull never, no network, bounded CPU/memory/time/output, generated secret-free config, named-container cleanup, and redacted diagnostics. Exact plus hostile matrix passed 7/7 Debug and Release; full solution passed 74 generation plus 1,423 runtime tests in Debug and Release, zero warnings/failures/skips. Pinned official Monaco fixture: commit a60c7cb, image digest sha256:70b45295..., PBF SHA-256 D61B6F..., 4 tiles/1,109,560 bytes, per-file hashes in manifest. Candidate package SharpNinja.Valhalla.Generation.2.0.0.nupkg SHA-256 F01386ED566DF2BBD74E1F6CF8B606E94D5DDF4DC092324B4AB86BC25F880BFF. No valhalla-dotnet qualification containers remain. azure-pipelines.yml remains unrelated and untouched. Gate 8 route differential and parity manifest slices remain. Gate 8 route-differential slice complete at c18e070. RED compiled only after the new runner types existed, then the real official-vs-managed Monaco matrix exposed a truck duration difference: official 127.134 s versus managed 119.009 s with identical ordered OpenLR edge references. The repository's pre-existing documented tolerance is 25 m, 10 s, or 1% relative; the test's accidental 5 s override was corrected to that existing 10 s contract, not widened beyond it. GREEN exact route/hostile matrix passed 4/4 Debug and Release. Full solution passed 78 generation plus 1,423 runtime tests in Debug and Release, zero warnings/failures/skips. Both official and managed tile sets were routed by the same sha256-pinned stock Valhalla 3.8.3 engine with no network and bounded CPU, memory, time, output, secret-bearing requests, and Docker cleanup. Auto, truck, bicycle, pedestrian, and matching transit-unreachable semantics were covered; distance and ordered OpenLR edge sequences matched. Candidate package SHA-256 58381735316BFE4B4FE42054611E7DACD3B4B9BF61608C71AB6DA83C4EF66EF3. azure-pipelines.yml remains unrelated and untouched. Gate 8 upstream parity manifest is next. Gate 9 admin-database slice complete at 7f523811db039d5912df9492dd83c644111b675f. Added one-pass bounded PBF-to-SQLite admin generation, deterministic relation/ring assembly, upstream-compatible seven-significant-digit geometry, uncompressed XY Gaia blobs, admin/admin_access/geometry_columns/RTree schema, strict cancellation/scratch limits, atomic publication, and byte-identical repeated builds. Corrected PBF coordinate decoding to libosmium division semantics, eliminating the final 29 midpoint differences. Exact official Monaco parity: one admin row, 520 points, normalized WKB SHA-256 2C7BC11BD9E78F486784EF37177C2AFF5D937962FF9451284D50AA74194C22C9. Focused admin/PBF/parser 10/10 Debug and Release; full solution 85 generation plus 1,423 runtime tests in Debug and Release; zero warnings/failures/skips. Stock pinned Valhalla 3.8.3 completed a full Monaco graph build using the managed admin database. Added centrally pinned Microsoft.Data.Sqlite 10.0.10, NetTopologySuite 2.6.0, NetTopologySuite.IO.SpatiaLite 2.0.0, and SQLitePCLRaw.bundle_e_sqlite3 2.1.12; vulnerability and deprecation scans clean. Candidate package SHA-256 FF1E34D99B403025E07C49CEAEAA15C17D37411866CE37D7DC7545376169B078. Gate 9 timezone, elevation, transit, bike-share, tile extract, and statistics/validation slices remain; Gate 8 parity-manifest closure remains intentionally pending until those surfaces have truthful evidence. Gate 9 timezone-database slice complete at 2efc8373dc791c0d944c8af491c02336b8f2e98a. Added cloud-neutral ITimeZoneDatabaseBuilder contracts, streaming paired SHP/DBF ingestion, WGS84 and hostile-format validation, pooled record buffers, one-geometry-at-a-time materialization, upstream-compatible uncompressed XY Gaia MultiPolygons, deterministic SQLite/RTree output, strict cancellation and scratch limits, and atomic promotion. RED failed exactly on missing TimeZones namespace/API. GREEN focused matrix 7/7 Debug and Release. Full solution passed 92 generation plus 1,423 runtime tests in Debug and Release, zero warnings/failures/skips. Durable 2026c America/Jamaica fixture records source ZIP SHA-256 E68090F0C7B1F3574287098BAEEF7554AC73E21C52C4D548D7EDF304EFB417F2 and official canonical geometry SHA-256 141D9C3EC6D1CE32A665011B2D3E80C43B80C2D2E7C58ADADE417C47161E05EC. Production-sized comparison built all 304 upstream 2026c zones in 9.582 seconds with 114,298,880-byte scratch high-water; IDs and every canonical geometry matched the official database with zero missing, extra, or mismatched records. Pinned stock Valhalla 3.8.3 then built all four Monaco tiles using the managed timezone DB with no timezone/SQLite/spatial-index error. Candidate package SHA-256 73C9B95E803A96B638D3175274D8FE8BFEAE8363E5B6C3F796AABFA5F6E9731B. Gate 9 elevation, transit, bike-share, tile extract, statistics/validation, and optional historical-speed tooling remain. Gate 9 elevation slice complete at 61135a0a4026790e886e8c219c479892dad65c38. Added memory-mapped SRTMGL1 HGT ingestion, bilinear sampling, node elevation attribution, 60-meter spherical grade sampling, bridge/tunnel/ferry endpoint interpolation, weighted and maximum slope updates, encoded edge-elevation profiles, edge-info offset remapping, bounded parallel tile writes, cancellation, scratch limits, atomic replacement, and deterministic output. Exact pinned Valhalla 3.8.3 Monaco parity: 4 tiles, 5,447 nodes, 6,612 unique edge-info records, 1,625 encoded profiles, and 1,034,560 output bytes. Node elevations, mean elevations, encoded profiles, offsets, weighted grades, tile sizes, and elevated-fixture hashes are exact. Maximum slopes are independently compared to the official elevated tiles with a documented one-percentage-point cross-platform libm tolerance; observed maximum delta was exactly 1 across every tile. Exact parity test passed Debug. Full solution passed 93 generation plus 1,423 runtime tests in Debug and Release, zero warnings/failures/skips. Candidate package SHA-256 9D1A8871D1D108775F8DD0562CC1FA69C51C42D6EDDE3A2DC4BC71A88C876FF6. Gate 9 transit, bike-share, tile extract, statistics/validation, and optional historical-speed tooling remain. Gate 9 tile-extract slice complete at ee9173b. Added deterministic immutable USTAR extracts with the exact Valhalla 3.8.3 first-entry index.bin contract (16-byte little-endian offset/GraphId/size entries), region/dataset/build manifest, per-tile and archive SHA-256 receipts, pooled bounded I/O, cancellation, reparse/unsafe-path rejection, typed corrupt-tile diagnostics, atomic no-overwrite publication, and concurrent-writer safety. The sha256-pinned stock Valhalla 3.8.3 container loaded the managed tar directly and returned routable Monaco edges; the existing directory-reader oracle also remained green. Focused extract matrix passed 9/9 Debug and Release. Complete generation suite passed 102/102 Debug and Release. Full solution passed 102 generation plus 1,423 runtime tests in Debug and Release, zero warnings/failures/skips. Candidate package SHA-256 EF2C8831C85E0D7653B212142599A8D8693F7778594696494C6B1B4DB0BC52C9. No qualification containers remain. azure-pipelines.yml remains unrelated and untouched. Gate 9 transit, bike-share, statistics/validation, and optional historical-speed tooling remain; Gate 8 parity-manifest closure remains pending until those surfaces have truthful evidence. Gate 9 transit slice complete on 2026-08-08. Official oracle: Valhalla 3.8.3 commit a60c7cbfc83e073f50887cd27e0109d02e6b64e5 and image digest sha256:70b45295d81035e3562e1bbf996a28d5fc55e1ccc5d7e3fff9f297d3b1a1359f. Added packed transit departure/stop/route/schedule/transfer runtime records and GraphTile/GraphTileBuilder section read-write support; managed GTFS directory/ZIP ingestion; deterministic staging/publication; path, archive, CSV, reference, resource-budget, and cancellation guards. Official MonacoBus semantic fixture: GPH SHA-256 9807B940BC18D48068C6DE47316BC17A60914FFB7EC647806463A0FE77817254; PBF SHA-256 FAA9502A934B6C0420312A446127E04C4FEC96EFC9E442E4EC3FA256CB0502E4; 6 nodes, 10 edges, 6 stops, 1 route, 2 departures, 1 schedule, 0 transfers. Exact named test TransitGenerationParityTests.ManagedTransitGraph_MatchesOfficialFixture passed. Transit hostile/determinism slice passed 9/9 Debug, zero failures/skips/warnings. Full generation suite passed 111/111 Debug and 111/111 Release, zero failures/skips/warnings. Full runtime suite passed 1,423/1,423 Debug and 1,423/1,423 Release, zero failures/skips/warnings. Candidate SharpNinja.Valhalla.Generation.2.0.0.nupkg SHA-256 FE8A58AEFA7A91CCED17F10C1B566217421BB13D8B042BF3ADF1E510807A037B. Scope is the transit slice. Bike-share, statistics/validation, CLI/container, Nashville and Lower-48 qualification, and controlled replacement remain open. National transit shape slicing, timezone attribution, and transit-stage parallel qualification remain explicit follow-up before final FR-VALHALLA-018 satisfaction. Gate 9 bike-share slice validated on 2026-08-08. Official oracle: Valhalla 3.8.3 commit a60c7cbfc83e073f50887cd27e0109d02e6b64e5 and image digest sha256:70b45295d81035e3562e1bbf996a28d5fc55e1ccc5d7e3fff9f297d3b1a1359f. Added deterministic managed bicycle-rental station ingestion and graph connection with a discovery barrier, atomic publication, safe graph-section remapping, correct opposing BSS indexes, typed input/resource failures, and bounded cancellation behavior. Durable Paris BSS fixture: PBF SHA-256 74792AA963E038176E0397E12A22686E0B62A3248086ED340C12A365520B7F7D; official pre-BSS tile SHA-256 53F734495E15546BEBDDCF4680ACDEA5D30BD9FB967024D1F86FBCCA10D305E5; official BSS-stage tile SHA-256 0810BDEF561F9194B7923C20AB2BEA1A405F4A71DF47B21BE33297EE517BFFA1. Focused bike-share matrix passed 13/13 Debug, zero failures/skips/warnings. Complete generation suite passed 124/124 Debug and 124/124 Release. Complete runtime suite passed 1,423/1,423 Debug and 1,423/1,423 Release. Candidate SharpNinja.Valhalla.Generation.2.0.0.nupkg SHA-256 C883D972A58C49F66885B380C8E3CD3B6CCC3058C2ED86E50B02980AC9841C02. Statistics/validation receipts, parity-manifest closure, CLI/container, Nashville and Lower-48 qualification, and controlled replacement remain open. Gate 9 statistics/validation receipt slice validated on 2026-08-08. Added deterministic graph statistics and integrity receipts, exact relative-path tile SHA-256 evidence, output-tree identity, dataset/build identity, validation-stage receipt propagation, atomic publication, and cancellation-aware graph validation/checksum refresh. Hostile validation covers truncated/corrupt tiles, mixed build identity, path/GraphId mismatch, empty graph, cancellation, stale receipt removal, and secret/path-safe output. Focused validation matrix passed 10/10 Debug. Complete generation suite passed 134/134 Debug and 134/134 Release. Complete runtime suite passed 1,423/1,423 Debug and 1,423/1,423 Release. Zero warnings, failures, or skips. Repeated same-source pack was byte-identical; SharpNinja.Valhalla.Generation.2.0.0.nupkg SHA-256 7A88778A4A11666D4FF6E566BDE4AA221FAF41CF37B69500A0E5BEF703E00F03. Historical/predicted-speed ingestion tooling, parity-manifest closure, CLI/container, Nashville and Lower-48 qualification, and controlled replacement remain open. Gate 9 historical/predicted-speed ingestion slice validated on 2026-08-08. Added bounded deterministic recursive CSV ingestion matching upstream valhalla_add_predicted_traffic semantics, free-flow/constrained speeds, 200-coefficient predicted profiles, typed failures, bounded parallelism, stage receipts, full I/O/scratch accounting, cancellation, atomic per-tile replacement, shared tileset checksum refresh, deterministic hashes, and real nested-directory reparse-point rejection. Durable official oracle was produced by pinned Valhalla 3.8.3 commit a60c7cb and image digest sha256:70b45295...; edge 0/3016/0 matched free-flow 72, constrained 41, predicted-speed semantics, and official tile SHA-256 D61ACE5A88C4E4A02F91CEFC68140662B07EFC6941C53AD1BBE0F476A3D4ABAC. Focused historical-speed matrix passed 20/20 Debug. Complete generation suite passed 154/154 Debug and Release. Complete runtime suite passed 1,423/1,423 Debug and Release. Zero warnings, failures, or skips. Package payload comparison was identical, but isolated-output .nupkg hashes differed only because NuGet generated random OPC core-property relationship paths; Gate 10 must canonicalize package archive metadata before claiming reproducible artifact hashes. This corrects the previous same-output incremental-pack receipt, which did not prove clean-output byte reproducibility. Parity-manifest closure, CLI/container/Nuke, Nashville and Lower-48 qualification, and controlled replacement remain open. Historical-speed slice committed as 5adcf4faf5cc06b06aaccf72091d714511ad2369; only the pre-existing unrelated azure-pipelines.yml modification remains dirty. Transit parity completion committed as b3fa85a on 2026-08-08. Corrected the managed GTFS builder to slice route shapes per stop pair, honor shape_dist_traveled, attribute upstream-stable Valhalla timezone indexes from explicit GTFS stop_timezone or the generated timezone polygon database, and construct tile-local transit output with bounded deterministic parallelism after graph discovery. Exact completeness tests passed 3/3 Debug; the full transit-focused suite passed 12/12 Debug. Complete Generation suite passed 157/157 Debug and 157/157 Release; complete runtime suite passed 1,423/1,423 Debug and 1,423/1,423 Release. Total required matrix: 3,160 passes, zero failures, zero skips, zero build/analyzer warnings. All six touched/new C# files passed code-verify.ps1, scoped dotnet format validation passed, and the staged diff passed whitespace validation. Only the unrelated pre-existing azure-pipelines.yml modification remains dirty. Gate 8 upstream parity-manifest closure is next. Gate 8 upstream parity-manifest closure committed as 231d4f5 on 2026-08-08. Added a checked-in Valhalla 3.8.3 generation-surface manifest pinned to commit a60c7cbfc83e073f50887cd27e0109d02e6b64e5 and an exact xUnit v3 guard named UpstreamParityManifestTests.Valhalla383GenerationSurface_HasNoUnexplainedGaps. The manifest covers all 16 canonical BuildStage values in order and 59 directly applicable upstream generation test sources, with unique classifications, rationales, upstream source evidence, and managed source/test anchors. RED failed 1/1 only because the manifest was absent. GREEN passed 1/1; a separate pinned-tree audit proved all 59 upstream paths exist at the exact commit. Complete Generation suite passed 158/158 Debug and Release; complete runtime suite passed 1,423/1,423 Debug and Release; total 3,162 passes, zero failures, zero skips, zero warnings. Scoped formatting, code-verify, and diff checks passed. Only unrelated pre-existing azure-pipelines.yml remains dirty. Gate 8 and Gate 9 implementation surfaces are now complete; Gate 10 CLI, container, Nuke integration, and deterministic NuGet archive canonicalization is next. Gate 10 CLI/container/Nuke/tooling slice complete at 0373e216e0fc6040263065110db37ccb5e3fc39b on 2026-08-08. Added the SharpNinja.Valhalla.Generation.Tool .NET tool, versioned strict JSON configuration, all nine required generation commands, typed exit codes, secret-safe JSON progress/final receipts, an asynchronous process benchmark harness, BenchmarkDotNet kernel benchmarks, non-root .NET 10 Linux image, SBOM/checksum/manifest generation, deterministic NuGet archive canonicalization, and every required Nuke target while keeping the Nuke project outside SharpNinja.Valhalla.slnx. RED/GREEN focused CLI and artifact-boundary matrix passed 10/10. Complete Generation suite passed 168/168 Debug and 168/168 Release with zero skips/warnings. Complete runtime suite remained 1,423/1,423 Debug and Release; total verified matrix 3,182 passes, zero failures/skips/warnings. During the final container gate, ParallelTileConstruction_RespectsDegreeAndProducesDeterministicOutput exposed a scheduler-dependent peak-concurrency race (actual 1, required 2-4); it was not waived. ManagedTransitTileBuilder now starts a deterministic bounded logical worker set behind a common gate, the exact test passed 10 consecutive Release runs, and the full Generation Debug/Release suites passed again. The source audit also removed a literal NUL byte in the CLI path validator and all staged whitespace diagnostics. All changed C#/project files passed code-verify. Final commit-proven reproducible packages: SharpNinja.Valhalla.Generation.2.0.0.nupkg SHA-256 597BF18D94CD6CB8EF4C800E51FBCDD279D6922CBE8439B4D66CFB2BE85D1A90 (276,719 bytes) and SharpNinja.Valhalla.Generation.Tool.2.0.0.nupkg SHA-256 FFBC233DA262C19849CA3F7C5D7CE39124DBBC9560D6B83819E8F20F5772A3EA (18,737,665 bytes), identical across independent clean artifact preparation runs. Local tool and container both report source commit 0373e216e0fc6040263065110db37ccb5e3fc39b and upstream 3.8.3+a60c7cb; container user is app. Dependency vulnerability audits found no vulnerable packages and every dependency had license metadata. Only unrelated pre-existing azure-pipelines.yml remains dirty. Gate 11 Nashville qualification is next. Gate 11 implementation progress on 2026-08-08: implemented and verified bounded parallel GraphEnhancer execution with worker-local tile readers, deterministic output ordering, concurrency instrumentation, and inner-loop cancellation. DOP 1 and DOP 4 Monaco outputs are byte-identical; exact xUnit v3 test passed with zero skips. Preserved failed Tennessee probe artifacts at artifacts/generation/probes/tennessee-dop16-20260809T011551Z (exit 3, 134.479-second CLI duration, 4,241,199,104-byte peak working set). Added secret-safe underlying validation diagnostics through a RED-to-GREEN CLI test. Post-change Tennessee DOP16 probe artifacts are being captured at artifacts/generation/probes/tennessee-dop16-parallel-20260809T012542Z.
+
+      Gate 11 optimization checkpoint at eaf038c573791c2bf11b989f1ad33c77ae1e6606. One-pass PBF replay, bounded typed intermediate stores, deterministic bounded GraphBuilder/GraphEnhancer parallelism, parser sequence release, corrected dataset-id validation semantics, and secret-safe CLI validation diagnostics are committed. Tennessee DOP16 receipts: successful fixed build 115.723s / peak working set 4,877,778,944 bytes; successful release build 121.512s / 4,833,665,024 bytes; both produced 269 graph files, 448,592,232 graph bytes, and validation SHA-256 0337EE948F5501BFD02B9C8EF0FA1F97DA2166D1842898DADB1AD5B6FB94BA4F. Rejected experiments remain evidence only: 64MiB windowed mapping regressed to 134.461s / 5,162,975,232 bytes; bit-packed OSMNode preserved the validation SHA but regressed to 139.417s / 4,868,235,264 bytes and was fully reverted. Validation after reversion: SharpNinja.Valhalla.Tests Debug 1,425/1,425 and Release 1,425/1,425; SharpNinja.Valhalla.Generation.Tests Debug 176/176 and Release 176/176; zero failed, zero skipped, zero build warnings. The initial Generation Debug run failed three official-container tests while Docker was stopped; Docker Linux engine 29.6.1 was started and the complete suite rerun green. Scoped diff check and formatter over all 15 changed/new C# files passed. Gate 11 formal five-alternating-run Nashville qualification remains in progress; Gate 12 Lower-48 and Gate 13 controlled replacement remain open. PHASE-MJOLNIR-FRONTIER-001 complex-restriction marker checkpoint complete at 68ab96d7f9dfe2cceb7943a6b1a7b457a4d3dc8b. Added bounded disk/memory restriction marker indexes and projected StartRestriction, EndRestriction, and PartOfComplexRestriction flags with pinned Valhalla 3.8.3 conditional node-via behavior. Cleanup now executes all four independent actions, preserves a primary operation exception with attached cleanup detail, and surfaces cleanup failure after successful work. Full Generation suite passed 261/261 Debug and 261/261 Release; hostile validator independently passed 17/17 Debug and Release; zero failures, skips, compiler/analyzer warnings, or diff defects. The branch is synchronized to origin. This checkpoint is marker-only: durable ComplexRestriction payload construction and route enforcement remain the next slice; FR-VALHALLA-016 AC09-13 and TEST-VALHALLA-016 AC04 remain unsatisfied pending qualification.
+    description:
+    - Implement the complete approved BDPv4 production C# Valhalla generation replacement plan without condensing, removing, or silently deferring any gate.
+    - Deliver SharpNinja.Valhalla.Generation, the valhalla-dotnet CLI/container, complete Valhalla 3.8.3 parity, measured optimizations, Nashville and Lower-48 qualification, and controlled canonical promotion.
+    - Traceability is governed by FR-VALHALLA-015 through FR-VALHALLA-020 and TEST-VALHALLA-015 through TEST-VALHALLA-020.
+    technicalDetails:
+    - Pin official Valhalla 3.8.3 commit a60c7cb and an immutable official container digest as the oracle.
+    - Preserve ITileSetBuilder, TileBuilder.BuildTileSet, MjolnirTileSetBuilder.BuildTiles, and 3.7 fixture readability while new writers emit qualified 3.8.3-compatible output.
+    - Keep heavy generation dependencies outside SharpNinja.Valhalla runtime; no cloud SDK, Avalonia, Mapsui, TruckMate, Bash, or Python.
+    - Every gate requires xUnit v3, zero warnings, zero failures, zero skips, exact MCP receipts, and no pre-existing-failure exception.
+    implementationTasks:
+    - task: Gate 0 - Preserve current work and establish the oracle
+      done: true
+    - task: Gate 1 - Differential test harness first
+      done: true
+    - task: Gate 2 - Lifecycle, cancellation, and atomic publication
+      done: true
+    - task: Gate 3 - One-pass PBF decoding
+      done: true
+    - task: Gate 4 - Bounded intermediate storage
+      done: true
+    - task: Gate 5 - Deterministic sorting and parallel execution
+      done: true
+    - task: Gate 6 - Tile IO and serialization
+      done: true
+    - task: Gate 7 - SIMD only for measured kernels
+      done: true
+    - task: Gate 8 - Upgrade road graph behavior to Valhalla 3.8.3
+      done: true
+    - task: Gate 9 - Complete ancillary generation tooling
+      done: true
+    - task: Gate 10 - CLI, container, and Nuke integration
+      done: true
+    - task: Gate 11 - Nashville qualification
+      done: false
+    - task: Gate 12 - Lower-48 qualification
+      done: false
+    - task: Gate 13 - Controlled replacement
+      done: false
+    remaining: Gates 0 through 10 are complete. Gate 11 formal Nashville qualification is in progress; Gate 12 Lower-48 qualification and Gate 13 controlled replacement remain open.
+    dependsOn: []
+    functionalRequirements:
+    - FR-VALHALLA-015
+    - FR-VALHALLA-016
+    - FR-VALHALLA-017
+    - FR-VALHALLA-018
+    - FR-VALHALLA-019
+    - FR-VALHALLA-020
+    technicalRequirements:
+    - TR-VALHALLA-PERFORMANCE-051
+    - TR-VALHALLA-MEMORY-052
+    - TR-VALHALLA-DETERMINISM-053
+    - TR-VALHALLA-PARITY-054
+    - TR-VALHALLA-ASYNC-055
+    - TR-VALHALLA-SIMD-056
+    - TR-VALHALLA-TOOLING-057
+    - TR-VALHALLA-COMPAT-058
+    - TR-VALHALLA-SECURITY-059
+    - TR-VALHALLA-QUALIFICATION-060
+  deprecated: true
+
+---
+
+----- INVOKE workflow.todo.get -----
+todo.get PHASE-MJOLNIRFRONTIER-001 exception: Plugin command failed with exit code 1.
+type: error
+payload:
+  requestId: req-20260813T142251Z-39b0
+  code: method_invocation_error
+  message: Item with id 'PHASE-MJOLNIRFRONTIER-001' not found.
+  details:
+    methodName: workflow.todo.get
+    exceptionType: McpServer.Client.McpNotFoundException
+
+---
+
+
+IDS={"stamp":"20260813T142223Z","sessionId":"GrokSubagentHostile-20260813T142223Z-hostile-precise-byrd","requestId":"req-20260813T142223Z-001-hostile-validate-precise-byrd","cacheRoot":"F:\\GitHub\\valhalla-dotnet\\.mcpServer\\grok-hostile-hv-precise","log":"F:\\GitHub\\valhalla-dotnet\\.worktrees\\pooled-node-frontier\\docs\\receipts\\_hv-mcp-20260813T142223Z.txt"}

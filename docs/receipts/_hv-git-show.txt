@@ -1,0 +1,83 @@
+=== SHOW TEST HUNK ===
+[33mcommit 8c380dce9185a815457310f4e93d3a92f7469540[m
+Author: Sharp Ninja <ninja@thesharp.ninja>
+Date:   Thu Aug 13 09:17:39 2026 -0500
+
+    test(generation): tighten AC-004 and record full red-green
+    
+    Reject NonRetainingArrayPool substring match. Runtime RED 4/4 on
+    d5bb6e7 for AC-001/002/004/006; compile RED for AC-003/005; GREEN 6/6.
+
+[1mdiff --git a/tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs b/tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs[m
+[1mindex f4158b7..a0bcec8 100644[m
+[1m--- a/tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs[m
+[1m+++ b/tests/SharpNinja.Valhalla.Generation.Tests/Roads/PooledDesignPrincipleTests.cs[m
+[36m@@ -74,6 +74,7 @@[m [mpublic sealed class PooledDesignPrincipleTests[m
+     }[m
+ [m
+     // AC-POOL-003 / TEST-VALHALLA-022[m
+[32m+[m[32m#if !BYRD_RED_RUNTIME[m
+     [Fact][m
+     public async Task CompactOsmSemanticStore_ReadTags_ReusesCallerDestinationDictionary()[m
+     {[m
+[36m@@ -109,6 +110,7 @@[m [mpublic sealed class PooledDesignPrincipleTests[m
+             Directory.Delete(root, recursive: true);[m
+         }[m
+     }[m
+[32m+[m[32m#endif[m
+ [m
+     // AC-POOL-004 / TEST-VALHALLA-023[m
+     [Fact][m
+[36m@@ -126,9 +128,11 @@[m [mpublic sealed class PooledDesignPrincipleTests[m
+         Assert.NotNull(itemPoolField);[m
+         object? pool = itemPoolField!.GetValue(arena);[m
+         Assert.NotNull(pool);[m
+[31m-        Assert.Contains([m
+[32m+[m[32m        string poolTypeName = pool!.GetType().Name;[m
+[32m+[m[32m        Assert.DoesNotContain("NonRetaining", poolTypeName, StringComparison.Ordinal);[m
+[32m+[m[32m        Assert.StartsWith([m
+             "RetainingArrayPool",[m
+[31m-            pool!.GetType().Name,[m
+[32m+[m[32m            poolTypeName,[m
+             StringComparison.Ordinal);[m
+ [m
+         NodeHandle first = arena.Rent(CompletedNode(1));[m
+[36m@@ -141,6 +145,7 @@[m [mpublic sealed class PooledDesignPrincipleTests[m
+     }[m
+ [m
+     // AC-POOL-005 / TEST-VALHALLA-024[m
+[32m+[m[32m#if !BYRD_RED_RUNTIME[m
+     [Fact][m
+     public async Task DurableFrontierEdgeSink_ReadShape_ReturnShape_ReusesExactLengthArray()[m
+     {[m
+[36m@@ -173,6 +178,7 @@[m [mpublic sealed class PooledDesignPrincipleTests[m
+             Directory.Delete(root, recursive: true);[m
+         }[m
+     }[m
+[32m+[m[32m#endif[m
+ [m
+     // AC-POOL-006 / TEST-VALHALLA-025[m
+     [Fact][m
+=== COMMIT SIGNATURE 8c380dc ===
+[33mcommit 8c380dce9185a815457310f4e93d3a92f7469540[m
+Author:     Sharp Ninja <ninja@thesharp.ninja>
+AuthorDate: Thu Aug 13 09:17:39 2026 -0500
+Commit:     Sharp Ninja <ninja@thesharp.ninja>
+CommitDate: Thu Aug 13 09:17:39 2026 -0500
+
+    test(generation): tighten AC-004 and record full red-green
+    
+    Reject NonRetainingArrayPool substring match. Runtime RED 4/4 on
+    d5bb6e7 for AC-001/002/004/006; compile RED for AC-003/005; GREEN 6/6.
+=== d5bb6e7 POOL DEFAULTS ===
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m118[m[36m:[m        this.itemPool = itemPool ?? new [1;31mNonRetainingArrayPool[m<NodeWorkItem>();
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m119[m[36m:[m        this.generationPool = generationPool ?? new [1;31mNonRetainingArrayPool[m<uint>();
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m120[m[36m:[m        this.statePool = statePool ?? new [1;31mNonRetainingArrayPool[m<byte>();
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m121[m[36m:[m        this.freeSlotPool = freeSlotPool ?? new [1;31mNonRetainingArrayPool[m<int>();
+[35md5bb6e7:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m384[m[36m:[m    private sealed class [1;31mNonRetainingArrayPool[m<T> : ArrayPool<T>
+=== HEAD POOL DEFAULTS ===
+[35mHEAD:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m119[m[36m:[m        this.itemPool = itemPool ?? new [1;31mRetainingArrayPool[m<NodeWorkItem>();
+[35mHEAD:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m120[m[36m:[m        this.generationPool = generationPool ?? new [1;31mRetainingArrayPool[m<uint>();
+[35mHEAD:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m121[m[36m:[m        this.statePool = statePool ?? new [1;31mRetainingArrayPool[m<byte>();
+[35mHEAD:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m122[m[36m:[m        this.freeSlotPool = freeSlotPool ?? new [1;31mRetainingArrayPool[m<int>();
+[35mHEAD:src/SharpNinja.Valhalla.Generation/Roads/Frontier/PooledNodeArena.cs[m[36m:[m[32m389[m[36m:[m    private sealed class [1;31mRetainingArrayPool[m<T> : ArrayPool<T>

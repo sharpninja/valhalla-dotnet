@@ -103,10 +103,34 @@ public sealed class ValhallaTimeDomainParserTests
     [InlineData("PH off")]
     [InlineData("SH")]
     [InlineData("not-a-time-domain")]
+    [InlineData("-")]
+    [InlineData(" - ")]
+    [InlineData("Mo-Fr - 09:00-17:00")]
+    [InlineData("Mo-Fr -- 09:00-17:00")]
     public void Parse_UnsupportedOrMalformedExpressionFailsClosed(
         string expression)
     {
         Assert.Empty(ValhallaTimeDomainParser.Parse(expression));
+    }
+
+    [Fact]
+    public void Parse_OsmCompactHmmHoursMatchColonForm()
+    {
+        // OSM relation 17965778 uses hour_on=0700 / hour_off=1900.
+        IReadOnlyList<ulong> compact =
+            ValhallaTimeDomainParser.Parse("monday-friday 0700-1900");
+        IReadOnlyList<ulong> colon =
+            ValhallaTimeDomainParser.Parse("monday-friday 07:00-19:00");
+
+        Assert.NotEmpty(colon);
+        Assert.Equal(colon, compact);
+
+        TimeDomain domain = new(Assert.Single(compact));
+        Assert.Equal((byte)62, domain.Dow);
+        Assert.Equal((byte)7, domain.BeginHrs);
+        Assert.Equal((byte)0, domain.BeginMins);
+        Assert.Equal((byte)19, domain.EndHrs);
+        Assert.Equal((byte)0, domain.EndMins);
     }
 
     [Fact]

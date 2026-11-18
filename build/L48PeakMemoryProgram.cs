@@ -120,7 +120,6 @@ if (Directory.Exists(work) || Directory.Exists(tiles))
     tiles += "-" + Guid.NewGuid().ToString("N")[..8];
 }
 Directory.CreateDirectory(work);
-Directory.CreateDirectory(tiles);
 
 using var proc = Process.GetCurrentProcess();
 var sw = Stopwatch.StartNew();

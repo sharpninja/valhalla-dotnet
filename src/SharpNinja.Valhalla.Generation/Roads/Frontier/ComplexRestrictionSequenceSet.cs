@@ -422,12 +422,9 @@ internal sealed class ComplexRestrictionSequenceSet : IDisposable
                     continue;
                 }
 
-                if (explicitConditional)
-                {
-                    return Array.Empty<ulong>();
-                }
-
-                throw InvalidConditionalRestriction(source);
+                // Complete but unparseable windows are omitted. Official Valhalla
+                // skips those conditionals instead of aborting the extract.
+                return Array.Empty<ulong>();
             }
 
             values.AddRange(parsed);
@@ -435,9 +432,7 @@ internal sealed class ComplexRestrictionSequenceSet : IDisposable
 
         if (values.Count == 0)
         {
-            return explicitConditional
-                ? Array.Empty<ulong>()
-                : throw InvalidConditionalRestriction(source);
+            return Array.Empty<ulong>();
         }
 
         return values;

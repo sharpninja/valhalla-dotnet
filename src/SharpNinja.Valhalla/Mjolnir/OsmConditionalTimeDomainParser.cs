@@ -109,6 +109,11 @@ internal static partial class OsmConditionalTimeDomainParser
             foreach (string rawComponent in components)
             {
                 string component = rawComponent.Trim();
+                if (component.Length == 0)
+                {
+                    continue;
+                }
+
                 string[] tokens;
                 bool isRange = false;
                 bool isDate = false;
@@ -155,6 +160,11 @@ internal static partial class OsmConditionalTimeDomainParser
                 else
                 {
                     tokens = [component];
+                }
+
+                if (tokens.Length == 0)
+                {
+                    return [];
                 }
 
                 byte firstMonth = GetMonth(tokens[0]);
@@ -404,7 +414,8 @@ internal static partial class OsmConditionalTimeDomainParser
             exception is FormatException or
             OverflowException or
             InvalidOperationException or
-            ArgumentOutOfRangeException)
+            ArgumentOutOfRangeException or
+            IndexOutOfRangeException)
         {
             return [];
         }
@@ -483,20 +494,44 @@ internal static partial class OsmConditionalTimeDomainParser
     {
         hours = 0;
         minutes = 0;
-        string[] parts = value.Split(':');
-        return parts.Length == 2 &&
+        string trimmed = value.Trim();
+        if (trimmed.Contains(':', StringComparison.Ordinal))
+        {
+            string[] parts = trimmed.Split(':');
+            return parts.Length == 2 &&
+                byte.TryParse(
+                    parts[0],
+                    NumberStyles.None,
+                    CultureInfo.InvariantCulture,
+                    out hours) &&
+                byte.TryParse(
+                    parts[1],
+                    NumberStyles.None,
+                    CultureInfo.InvariantCulture,
+                    out minutes) &&
+                hours <= 24 &&
+                minutes <= 60;
+        }
+
+        // OSM hour_on/hour_off often uses compact HMM/HHMM (relation 17965778: 0700).
+        if (trimmed.Length is 3 or 4 &&
             byte.TryParse(
-                parts[0],
+                trimmed[..^2],
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
                 out hours) &&
             byte.TryParse(
-                parts[1],
+                trimmed[^2..],
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
                 out minutes) &&
             hours <= 24 &&
-            minutes <= 60;
+            minutes <= 60)
+        {
+            return true;
+        }
+
+        return false;
     }
 
     private static string[] Split(string value, char separator) =>

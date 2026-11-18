@@ -262,6 +262,85 @@ public sealed class ComplexRestrictionSequenceSetTests
         }
     }
 
+    [Fact]
+    public async Task LegacyHourDayTags_CompactHmmHours_ProjectSameWindowAsColonForm()
+    {
+        // OSM relation 17965778: day_on=monday day_off=friday hour_on=0700 hour_off=1900.
+        string root = CreateRoot();
+        try
+        {
+            using CompactOsmSemanticStore semanticStore =
+                await CompactOsmSemanticStore.BuildAsync(
+                    new RestrictionMatrixSource(
+                    [
+                        RestrictionSpec.LegacyConditionalWindowNodeVia(
+                            10,
+                            100,
+                            20,
+                            "monday",
+                            "friday",
+                            "0700",
+                            "1900"),
+                    ]),
+                    CreateSemanticOptions(Path.Combine(root, "semantic")),
+                    TestContext.Current.CancellationToken);
+            using ComplexRestrictionSequenceSet sequenceSet =
+                await ComplexRestrictionSequenceSet.BuildAsync(
+                    semanticStore,
+                    CreateSequenceOptions(Path.Combine(root, "projection")),
+                    TestContext.Current.CancellationToken);
+
+            ulong expected = Assert.Single(
+                ValhallaTimeDomainParser.Parse("monday-friday 07:00-19:00"));
+            Assert.Equal(
+                expected,
+                Assert.Single(sequenceSet.Forward).TimeDomain());
+            Assert.Single(sequenceSet.Reverse);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task LegacyHourDayTags_CompleteButUnparseableWindow_SkipsRestriction()
+    {
+        string root = CreateRoot();
+        try
+        {
+            using CompactOsmSemanticStore semanticStore =
+                await CompactOsmSemanticStore.BuildAsync(
+                    new RestrictionMatrixSource(
+                    [
+                        RestrictionSpec.HgvNodeVia(10, 100, 20),
+                        RestrictionSpec.LegacyConditionalWindowNodeVia(
+                            30,
+                            101,
+                            40,
+                            "monday",
+                            "friday",
+                            "25:99",
+                            "26:99"),
+                    ]),
+                    CreateSemanticOptions(Path.Combine(root, "semantic")),
+                    TestContext.Current.CancellationToken);
+            using ComplexRestrictionSequenceSet sequenceSet =
+                await ComplexRestrictionSequenceSet.BuildAsync(
+                    semanticStore,
+                    CreateSequenceOptions(Path.Combine(root, "projection")),
+                    TestContext.Current.CancellationToken);
+
+            Assert.Single(sequenceSet.Forward);
+            Assert.Equal(10UL, sequenceSet.Forward[0].From());
+            Assert.Single(sequenceSet.Reverse);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     [Theory]
     [InlineData("hour_on")]
     [InlineData("hour_off")]
